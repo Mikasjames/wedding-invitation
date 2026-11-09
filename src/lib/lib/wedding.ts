@@ -42,7 +42,7 @@ export const wedding = {
 	monogram: 'M & L',
 
 	description:
-		'We are getting married. Join us for an evening of vows, music and far too much champagne.',
+		'We are getting married. Join us for an evening of vows, music and karaoke.',
 
 	start,
 
@@ -78,7 +78,7 @@ export const wedding = {
 
 	reception: {
 		name: 'The Reception',
-		venue: 'Rio Delta',
+		venue: 'Cedes Events\' Place & Catering Services, Tanza, Cavite',
 		address: 'Tanza, Cavite, Philippines'
 	},
 
@@ -94,8 +94,8 @@ export const wedding = {
 		{
 			name: 'Reception & After-Party',
 			time: '6:00 PM',
-			venue: 'Rio Delta',
-			description: 'Dinner, speeches, dancing, and far too much champagne.'
+			venue: 'Cedes Events\' Place & Catering Services, Tanza, Cavite',
+			description: 'Dinner, speeches, dancing, and karaoke.'
 		}
 	],
 dressCode: {
