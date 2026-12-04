@@ -1,10 +1,10 @@
 <script lang="ts">
 	/**
-	 * The decorative layer for a reveal. It renders one of two strategies —
-	 * the CSS seal burst or the canvas confetti — behind a single `burst`
-	 * counter, so callers do not need to know which one is configured.
+	 * The decorative layer for a reveal. It renders one of three strategies —
+	 * the CSS seal burst, the CSS petal fall, or the canvas confetti — behind a
+	 * single `burst` counter, so callers do not need to know which is configured.
 	 *
-	 * The CSS effect only animates `transform`/`opacity`/`scale`, all on small
+	 * The CSS effects only animate `transform`/`opacity`/`scale`, all on small
 	 * pre-painted elements. No filters, shadows, masks, or per-frame script.
 	 */
 	import { onMount } from 'svelte';
@@ -32,6 +32,8 @@
 
 	/** Longest animation (dust: 950ms + 60ms delay) plus a settle frame. */
 	const BASE_LIFETIME = 1010;
+	/** The petal fall runs a touch longer than the seal burst. */
+	const PETAL_LIFETIME = 1650;
 	const SETTLE = 150;
 
 	onMount(() => {
@@ -70,7 +72,27 @@
 		{ x: '-6px', y: '-6px', size: '3px' }
 	];
 
+	/**
+	 * Petals drift outward from the seal and fall a little further than the wax
+	 * shards, so the motion reads as blossom rather than debris.
+	 */
+	const PETALS = [
+		{ tx: '-67px', ty: '-48px', rot: '-140deg', delay: '40ms', size: '13px', color: 'var(--color-champagne-deep, #cdb59b)' },
+		{ tx: '53px', ty: '-64px', rot: '120deg', delay: '70ms', size: '10px', color: 'var(--color-rose-deep, #74838f)' },
+		{ tx: '81px', ty: '-11px', rot: '200deg', delay: '20ms', size: '15px', color: 'var(--color-champagne-deep, #cdb59b)' },
+		{ tx: '-53px', ty: '-8px', rot: '-90deg', delay: '90ms', size: '11px', color: 'var(--color-powder, #c4c6cd)' },
+		{ tx: '-28px', ty: '64px', rot: '-220deg', delay: '60ms', size: '13px', color: 'var(--color-champagne, #ddc9b4)' },
+		{ tx: '34px', ty: '73px', rot: '160deg', delay: '110ms', size: '10px', color: 'var(--color-rose-deep, #74838f)' },
+		{ tx: '92px', ty: '48px', rot: '250deg', delay: '30ms', size: '12px', color: 'var(--color-champagne-deep, #cdb59b)' },
+		{ tx: '-87px', ty: '39px', rot: '-180deg', delay: '80ms', size: '14px', color: 'var(--color-rose-deep, #74838f)' },
+		{ tx: '20px', ty: '-81px', rot: '100deg', delay: '120ms', size: '10px', color: 'var(--color-champagne, #ddc9b4)' },
+		{ tx: '-11px', ty: '90px', rot: '-260deg', delay: '50ms', size: '12px', color: 'var(--color-powder, #c4c6cd)' },
+		{ tx: '76px', ty: '-56px', rot: '300deg', delay: '100ms', size: '9px', color: 'var(--color-champagne-deep, #cdb59b)' },
+		{ tx: '-76px', ty: '-67px', rot: '-200deg', delay: '20ms', size: '11px', color: 'var(--color-rose-deep, #74838f)' }
+	];
+
 	const shards = $derived(tier === 'reduced' ? SHARDS.slice(0, 3) : SHARDS);
+	const petals = $derived(tier === 'reduced' ? PETALS.slice(0, 6) : PETALS);
 
 	$effect(() => {
 		if (burst === 0) return;
@@ -79,13 +101,11 @@
 			return deferredSealBurst(scale);
 		}
 
-		if (kind !== 'seal') return;
+		if (kind !== 'seal' && kind !== 'petals') return;
 
 		visible = true;
-		const timer = setTimeout(
-			() => (visible = false),
-			Math.round(BASE_LIFETIME * speed + SETTLE)
-		);
+		const lifetime = kind === 'petals' ? PETAL_LIFETIME : BASE_LIFETIME;
+		const timer = setTimeout(() => (visible = false), Math.round(lifetime * speed + SETTLE));
 		return () => clearTimeout(timer);
 	});
 </script>
@@ -122,6 +142,24 @@
 	</div>
 {/if}
 
+{#if visible && kind === 'petals'}
+	<div
+		class="celebration"
+		data-celebration="petals"
+		data-tier={tier}
+		style="--speed: {speed}"
+		aria-hidden="true"
+	>
+		{#each petals as petal (petal.tx + petal.ty)}
+			<span
+				class="petal"
+				style="--tx: {petal.tx}; --ty: {petal.ty}; --rot: {petal.rot};
+				       --delay: {petal.delay}; --size: {petal.size}; --petal-color: {petal.color}"
+			></span>
+		{/each}
+	</div>
+{/if}
+
 <style>
 	.celebration {
 		position: absolute;
@@ -133,6 +171,7 @@
 	.bloom,
 	.ripple,
 	.shard,
+	.petal,
 	.dust {
 		position: absolute;
 		left: 50%;
@@ -265,10 +304,42 @@
 		}
 	}
 
+	.petal {
+		width: var(--size);
+		height: calc(var(--size) * 0.72);
+		margin: calc(var(--size) * -0.36) 0 0 calc(var(--size) / -2);
+		border-radius: 60% 10% 60% 10%;
+		background: var(--petal-color);
+		box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.28);
+		opacity: 0;
+		animation: petal-fall calc(1450ms * var(--speed, 1))
+			var(--ease-luxury, cubic-bezier(0.22, 1, 0.36, 1))
+			calc(var(--delay, 0ms) * var(--speed, 1)) both;
+	}
+
+	@keyframes petal-fall {
+		0% {
+			translate: 0 0;
+			rotate: 0deg;
+			scale: 0.45;
+			opacity: 0;
+		}
+		15% {
+			opacity: 0.95;
+		}
+		100% {
+			translate: var(--tx) var(--ty);
+			rotate: var(--rot);
+			scale: 1;
+			opacity: 0;
+		}
+	}
+
 	@media (prefers-reduced-motion: reduce) {
 		.bloom,
 		.ripple,
 		.shard,
+		.petal,
 		.dust {
 			animation: none;
 		}

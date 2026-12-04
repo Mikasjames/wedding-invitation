@@ -1,11 +1,11 @@
 <script lang="ts">
 	import Reveal from './Reveal.svelte';
 	import Hero from '$lib/sections/Hero.svelte';
-	import Story from '$lib/sections/Story.svelte';
 	import Events from '$lib/sections/Events.svelte';
 	import Attire from '$lib/sections/Attire.svelte';
 	import Rsvp from '$lib/sections/Rsvp.svelte';
 	import Registry from '$lib/sections/Registry.svelte';
+	import Footer from './Footer.svelte';
 	import { wedding } from '$lib/lib/wedding';
 
 	interface Props {
@@ -32,9 +32,33 @@
 
 <Reveal {kind} monogram={wedding.monogram} hint="Tap the seal to open">
 	<Hero />
-	<Story />
 	<Events />
 	<Attire />
 	<Rsvp />
 	<Registry />
+	<Footer />
 </Reveal>
+
+<!-- A single static grain layer, above the invitation but below the envelope
+     and the music toggle, so the whole page reads as cardstock rather than a
+     flat colour field. Generated once by the browser and never animated. -->
+<div class="grain" aria-hidden="true"></div>
+
+<style>
+	.grain {
+		position: fixed;
+		inset: 0;
+		z-index: 30;
+		pointer-events: none;
+		opacity: 0.22;
+		mix-blend-mode: soft-light;
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
+		background-size: 180px 180px;
+	}
+
+	@media print {
+		.grain {
+			display: none;
+		}
+	}
+</style>

@@ -82,8 +82,6 @@ export const wedding = {
 		address: 'Tanza, Cavite, Philippines'
 	},
 
-	story: 'Placeholder story — how you met, the proposal, why Tanza. Replace this paragraph later.',
-
 	events: [
 		{
 			name: 'The Ceremony',

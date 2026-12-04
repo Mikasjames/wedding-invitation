@@ -9,7 +9,7 @@
  * Everything here is pure so it can be unit tested without a browser.
  */
 
-export type CelebrationKind = 'seal' | 'confetti' | 'none';
+export type CelebrationKind = 'seal' | 'petals' | 'confetti' | 'none';
 
 /**
  * How much of the effect to render. `reduced` is the low-end tier: the bloom
@@ -40,7 +40,7 @@ export interface ResolvedCelebration {
  */
 export const DEFAULT_CELEBRATION: CelebrationKind = 'seal';
 
-export const CELEBRATION_KINDS = ['seal', 'confetti', 'none'] as const;
+export const CELEBRATION_KINDS = ['seal', 'petals', 'confetti', 'none'] as const;
 
 /**
  * How much slower the CSS burst plays than its authored timings. The effect is
@@ -64,6 +64,14 @@ export function resolveCelebration(
 	if (kind === 'confetti') {
 		if (confettiScale <= 0) return { kind: 'none', tier: 'none', scale: 0 };
 		return { kind: 'confetti', tier: 'full', scale: confettiScale };
+	}
+
+	if (kind === 'petals') {
+		return {
+			kind: 'petals',
+			tier: lowEnd ? 'reduced' : 'full',
+			scale: 1
+		};
 	}
 
 	return {

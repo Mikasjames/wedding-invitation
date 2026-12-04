@@ -45,8 +45,21 @@ describe('resolveCelebration', () => {
 		expect(resolveCelebration('confetti', { ...capable, confettiScale: 0 }).kind).toBe('none');
 	});
 
+	it('renders the petals effect with a reduced tier on low-end hardware', () => {
+		expect(resolveCelebration('petals', capable)).toEqual({
+			kind: 'petals',
+			tier: 'full',
+			scale: 1
+		});
+		expect(resolveCelebration('petals', { ...capable, lowEnd: true })).toEqual({
+			kind: 'petals',
+			tier: 'reduced',
+			scale: 1
+		});
+	});
+
 	it('honours reduced motion over any configured effect', () => {
-		for (const kind of ['seal', 'confetti'] as const) {
+		for (const kind of ['seal', 'petals', 'confetti'] as const) {
 			expect(resolveCelebration(kind, { ...capable, reducedMotion: true })).toEqual({
 				kind: 'none',
 				tier: 'none',
@@ -64,6 +77,7 @@ describe('celebrationFromSearch', () => {
 	it('accepts the supported overrides', () => {
 		expect(celebrationFromSearch('?celebrate=none')).toBe('none');
 		expect(celebrationFromSearch('?celebrate=confetti')).toBe('confetti');
+		expect(celebrationFromSearch('?celebrate=petals')).toBe('petals');
 		expect(celebrationFromSearch('?celebrate=seal&foo=bar')).toBe('seal');
 	});
 
