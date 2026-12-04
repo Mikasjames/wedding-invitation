@@ -3,7 +3,6 @@
 	import MonogramMedallion from './MonogramMedallion.svelte';
 	import Ornament from './Ornament.svelte';
 	import SectionEdge from './SectionEdge.svelte';
-	import Sprig from './Sprig.svelte';
 </script>
 
 <!--
@@ -12,21 +11,26 @@
 	one last monogram — so the scroll ends on a deliberate full stop.
 -->
 <footer
-	class="relative overflow-hidden bg-ink px-6 pt-20 text-ivory"
+	class="relative flex min-h-[min(68svh,34rem)] flex-col items-center justify-center overflow-hidden bg-ink px-6 pt-20 text-ivory"
 	style="padding-bottom: max(5rem, env(safe-area-inset-bottom))"
 >
 	<SectionEdge color="#cdc4bd" />
 
-	<Sprig
-		src="/plants/plant_3.svg"
-		ratio={745 / 647}
-		class="absolute -bottom-[16%] -left-[18%] max-w-[min(58%,22rem)] opacity-[0.1]"
-	/>
-	<Sprig
-		src="/plants/plant_1.svg"
-		ratio={640 / 725}
-		class="absolute -top-[18%] -right-[16%] max-w-[min(46%,18rem)] opacity-[0.09] -scale-x-100"
-	/>
+	<!--
+		The plant artwork is a flat grey fill, which all but vanishes on the dark
+		stock. Masking the shape and painting champagne through it keeps the
+		linework but gives it enough warmth to read at a glance.
+	-->
+	<div
+		class="footer-plant -bottom-10 -left-8 w-[78%] max-w-[26rem] opacity-[0.28] sm:w-[64%]"
+		style="--plant: url('/plants/plant_3.svg'); --ratio: 745 / 647"
+		aria-hidden="true"
+	></div>
+	<div
+		class="footer-plant -top-12 -right-8 hidden w-[54%] max-w-[20rem] -scale-x-100 opacity-[0.2] sm:block"
+		style="--plant: url('/plants/plant_1.svg'); --ratio: 640 / 725"
+		aria-hidden="true"
+	></div>
 
 	<div class="relative z-10 mx-auto flex max-w-md flex-col items-center text-center">
 		<MonogramMedallion class="h-16 w-16 text-xl" tone="ivory" />
@@ -41,3 +45,23 @@
 		</p>
 	</div>
 </footer>
+
+<style>
+	.footer-plant {
+		position: absolute;
+		z-index: 0;
+		pointer-events: none;
+		aspect-ratio: var(--ratio);
+		background-color: var(--color-champagne);
+		-webkit-mask-image: var(--plant);
+		mask-image: var(--plant);
+		-webkit-mask-repeat: no-repeat;
+		mask-repeat: no-repeat;
+		-webkit-mask-position: center;
+		mask-position: center;
+		-webkit-mask-size: 100% 100%;
+		mask-size: 100% 100%;
+		-webkit-mask-mode: alpha;
+		mask-mode: alpha;
+	}
+</style>
