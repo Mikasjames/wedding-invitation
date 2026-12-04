@@ -2,11 +2,25 @@
 	import Ornament from '$lib/components/Ornament.svelte';
 	import Sprig from '$lib/components/Sprig.svelte';
 	import { countdown, countdownSentence, hasStarted } from '$lib/lib/countdown';
+	import { isLowEnd } from '$lib/lib/device';
 	import { wedding } from '$lib/lib/wedding';
 	import { reveal } from '$lib/state/reveal.svelte';
 	import { onMount } from 'svelte';
 
 	let sprigLayer = $state<HTMLDivElement | null>(null);
+	let lowEnd = $state(false);
+
+	/** A handful of slow, low-opacity motes. Enough to catch the eye, not
+	 *  enough to compete with the names. Skipped on constrained hardware. */
+	const MOTES = [
+		{ left: 16, top: 24, size: 3, duration: 13, delay: 0, x: 8, y: -16 },
+		{ left: 28, top: 58, size: 2, duration: 16, delay: 1.4, x: -10, y: -12 },
+		{ left: 44, top: 18, size: 2, duration: 12, delay: 2.2, x: 6, y: -18 },
+		{ left: 62, top: 34, size: 3, duration: 15, delay: 0.8, x: -8, y: -14 },
+		{ left: 76, top: 62, size: 2, duration: 17, delay: 2.8, x: 10, y: -10 },
+		{ left: 86, top: 28, size: 2, duration: 14, delay: 1.9, x: -6, y: -16 },
+		{ left: 36, top: 78, size: 2, duration: 18, delay: 3.4, x: 8, y: -12 }
+	];
 
 	// The page is prerendered, so a `Date.now()` read during render would bake
 	// the gap into the static HTML and freeze it there for every guest who
@@ -16,6 +30,7 @@
 
 	onMount(() => {
 		now = Date.now();
+		lowEnd = isLowEnd();
 
 		const id = setInterval(() => {
 			now = Date.now();
@@ -58,6 +73,19 @@
 			radial-gradient(60% 50% at 50% 100%, rgb(234 211 203 / 0.35), transparent 70%)"
 		aria-hidden="true"
 	></div>
+
+	{#if !lowEnd}
+		<div class="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+			{#each MOTES as mote, i (i)}
+				<span
+					class="mote"
+					style="left: {mote.left}%; top: {mote.top}%; width: {mote.size}px; height: {mote.size}px;
+					       --duration: {mote.duration}s; --delay: {mote.delay}s;
+					       --drift-x: {mote.x}px; --drift-y: {mote.y}px"
+				></span>
+			{/each}
+		</div>
+	{/if}
 
 	<!--
 		Full-bleed watermarks, deliberately. Both plants span the whole hero and sit
@@ -109,15 +137,18 @@
 		</p>
 
 		<h1 class="sr-only">{wedding.names}</h1>
-		<img
-			src="/names.svg"
-			alt=""
-			aria-hidden="true"
-			width={1372}
-			height={1387}
-			decoding="async"
-			class="mt-6 block h-auto w-[min(70vw,18rem)] max-w-full select-none"
-		/>
+		<div class="relative mt-6 w-[min(70vw,18rem)] max-w-full">
+			<img
+				src="/names.svg"
+				alt=""
+				aria-hidden="true"
+				width={1372}
+				height={1387}
+				decoding="async"
+				class="block h-auto w-full select-none"
+			/>
+			<div class="names-foil" aria-hidden="true"></div>
+		</div>
 
 		<Ornament class="my-8" />
 
@@ -182,3 +213,75 @@
 		{/if}
 	</div>
 </section>
+
+<style>
+	.mote {
+		position: absolute;
+		border-radius: 9999px;
+		background: var(--color-champagne-deep);
+		opacity: 0.18;
+		animation: mote-drift var(--duration) ease-in-out var(--delay) infinite;
+	}
+
+	@keyframes mote-drift {
+		0%,
+		100% {
+			transform: translate3d(0, 0, 0);
+			opacity: 0.12;
+		}
+		50% {
+			transform: translate3d(var(--drift-x), var(--drift-y), 0);
+			opacity: 0.42;
+		}
+	}
+
+	/*
+	 * A masked sheen, rather than recolouring names.svg: the artwork stays the
+	 * single source of truth for the letterforms, and this only paints light
+	 * across whatever the SVG covers.
+	 */
+	.names-foil {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		background: linear-gradient(
+			100deg,
+			transparent 38%,
+			rgb(255 250 242 / 0.95) 47%,
+			rgb(221 201 180 / 0.9) 53%,
+			transparent 62%
+		);
+		background-size: 250% 100%;
+		-webkit-mask-image: url('/names.svg');
+		mask-image: url('/names.svg');
+		-webkit-mask-size: 100% 100%;
+		mask-size: 100% 100%;
+		-webkit-mask-repeat: no-repeat;
+		mask-repeat: no-repeat;
+		-webkit-mask-position: center;
+		mask-position: center;
+		mix-blend-mode: soft-light;
+		animation: names-sheen 10s var(--ease-silk, cubic-bezier(0.65, 0, 0.35, 1)) infinite;
+	}
+
+	@keyframes names-sheen {
+		from {
+			background-position: 170% 0;
+		}
+		to {
+			background-position: -70% 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.mote {
+			animation: none;
+			opacity: 0.18;
+		}
+
+		.names-foil {
+			animation: none;
+			opacity: 0;
+		}
+	}
+</style>
