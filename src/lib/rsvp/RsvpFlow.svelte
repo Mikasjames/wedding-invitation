@@ -2,6 +2,7 @@
 	import { browser } from '$app/environment';
 	import { base } from '$app/paths';
 	import { page } from '$app/state';
+	import MonogramMedallion from '$lib/components/MonogramMedallion.svelte';
 	import Ornament from '$lib/components/Ornament.svelte';
 	import { wedding } from '$lib/lib/wedding';
 	import { CODE_LENGTH } from './codes';
@@ -102,7 +103,7 @@
 		<p class="font-body text-[10px] font-medium tracking-[0.34em] text-gold-deep uppercase">
 			RSVP
 		</p>
-		<Ornament class="my-6" />
+		<MonogramMedallion class="my-6 h-20 w-20 -rotate-3 text-xl" />
 		<h2 class="font-display text-2xl text-ink" tabindex="-1" bind:this={heading}>
 			{rsvp.household.status === 'attending' ? 'Joyfully accepted!' : 'With regret, noted.'}
 		</h2>
