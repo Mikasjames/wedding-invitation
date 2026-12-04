@@ -1,7 +1,6 @@
 <script lang="ts">
 	import Reveal from './Reveal.svelte';
 	import Hero from '$lib/sections/Hero.svelte';
-	import Story from '$lib/sections/Story.svelte';
 	import Events from '$lib/sections/Events.svelte';
 	import Attire from '$lib/sections/Attire.svelte';
 	import Rsvp from '$lib/sections/Rsvp.svelte';
@@ -32,7 +31,6 @@
 
 <Reveal {kind} monogram={wedding.monogram} hint="Tap the seal to open">
 	<Hero />
-	<Story />
 	<Events />
 	<Attire />
 	<Rsvp />
