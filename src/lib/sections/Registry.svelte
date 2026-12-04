@@ -1,27 +1,12 @@
 <script lang="ts">
-	import { parallax } from '$lib/actions/parallax';
 	import { scrollReveal } from '$lib/actions/scroll-reveal';
 	import Ornament from '$lib/components/Ornament.svelte';
 	import SectionEdge from '$lib/components/SectionEdge.svelte';
-	import Sprig from '$lib/components/Sprig.svelte';
 	import { wedding } from '$lib/lib/wedding';
 </script>
 
 <section class="relative overflow-hidden bg-powder/30 px-6 py-24">
 	<SectionEdge color="#e7d8cb" />
-
-	<div
-		class="pointer-events-none absolute inset-0 opacity-[0.022]"
-		style="background-image: url('/lace.svg'); background-size: 220px 220px;"
-		aria-hidden="true"
-	></div>
-
-	<div
-		class="pointer-events-none absolute -top-[7%] -left-[6%] w-[42%] max-w-[15rem] opacity-[0.1]"
-		use:parallax={{ speed: 0.04, max: 28 }}
-	>
-		<Sprig src="/plants/plant_3.svg" ratio={745 / 647} />
-	</div>
 
 	<div class="relative z-10 mx-auto flex max-w-md flex-col items-center text-center">
 		<div use:scrollReveal>
