@@ -1,13 +1,13 @@
 <script lang="ts">
 	import Ornament from '$lib/components/Ornament.svelte';
 	import Sprig from '$lib/components/Sprig.svelte';
+	import { parallax } from '$lib/actions/parallax';
 	import { countdown, countdownSentence, hasStarted } from '$lib/lib/countdown';
 	import { isLowEnd } from '$lib/lib/device';
 	import { wedding } from '$lib/lib/wedding';
 	import { reveal } from '$lib/state/reveal.svelte';
 	import { onMount } from 'svelte';
 
-	let sprigLayer = $state<HTMLDivElement | null>(null);
 	let lowEnd = $state(false);
 
 	/** A handful of slow, low-opacity motes. Enough to catch the eye, not
@@ -37,28 +37,7 @@
 			if (hasStarted(wedding.start, new Date(now))) clearInterval(id);
 		}, 60_000);
 
-		const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-		let raf = 0;
-		let ticking = false;
-		const update = () => {
-			ticking = false;
-			if (!sprigLayer || reduced) return;
-			const y = Math.min(window.scrollY, window.innerHeight);
-			const offset = y * 0.18;
-			sprigLayer.style.transform = `translate3d(0, ${offset}px, 0)`;
-		};
-		const onScroll = () => {
-			if (ticking) return;
-			ticking = true;
-			raf = requestAnimationFrame(update);
-		};
-		if (!reduced) window.addEventListener('scroll', onScroll, { passive: true });
-
-		return () => {
-			clearInterval(id);
-			if (!reduced) window.removeEventListener('scroll', onScroll);
-			if (raf) cancelAnimationFrame(raf);
-		};
+		return () => clearInterval(id);
 	});
 
 	const started = $derived(now > 0 && hasStarted(wedding.start, new Date(now)));
@@ -112,9 +91,9 @@
 		for pixel as it was.
 	-->
 	<div
-		bind:this={sprigLayer}
-		class="pointer-events-none absolute inset-0 z-0 will-change-transform"
+		class="pointer-events-none absolute inset-0 z-0 will-change-[translate]"
 		class:is-revealed={reveal.opened}
+		use:parallax={{ mode: 'page', speed: 180, max: 180 }}
 		aria-hidden="true"
 	>
 		<Sprig
