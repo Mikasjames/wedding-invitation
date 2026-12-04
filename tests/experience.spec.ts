@@ -9,6 +9,18 @@ test.describe('reduced motion', () => {
 		await expect(page.locator('[data-envelope]')).toHaveClass(/invisible/, { timeout: 3_000 });
 		await expect(page.getByText('Save the date')).toBeVisible();
 	});
+
+	test('parallax is skipped entirely', async ({ page }) => {
+		await page.goto('/');
+		await page.getByRole('button', { name: 'Open the invitation' }).click();
+		await expect(page.locator('[data-envelope]')).toHaveClass(/invisible/, { timeout: 3_000 });
+
+		const translations = await page
+			.locator('footer .footer-plant')
+			.evaluateAll((els) => els.map((el) => getComputedStyle(el).translate));
+
+		expect(translations).toEqual(['none', 'none']);
+	});
 });
 
 test('footer botanicals drift as the page scrolls', async ({ page }) => {
