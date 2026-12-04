@@ -9,6 +9,57 @@ test.describe('reduced motion', () => {
 		await expect(page.locator('[data-envelope]')).toHaveClass(/invisible/, { timeout: 3_000 });
 		await expect(page.getByText('Save the date')).toBeVisible();
 	});
+
+	test('parallax is skipped entirely', async ({ page }) => {
+		await page.goto('/');
+		await page.getByRole('button', { name: 'Open the invitation' }).click();
+		await expect(page.locator('[data-envelope]')).toHaveClass(/invisible/, { timeout: 3_000 });
+
+		const translations = await page
+			.locator('footer .footer-plant')
+			.evaluateAll((els) => els.map((el) => getComputedStyle(el).translate));
+
+		expect(translations).toEqual(['none', 'none']);
+	});
+});
+
+test('footer botanicals drift as the page scrolls', async ({ page }) => {
+	await page.goto('/');
+	await page.getByRole('button', { name: 'Open the invitation' }).click();
+	await expect(page.locator('[data-envelope]')).toHaveClass(/invisible/, { timeout: 10_000 });
+	await expect.poll(() => page.evaluate(() => document.body.style.overflow)).toBe('');
+
+	const plants = page.locator('footer .footer-plant');
+	await expect(plants).toHaveCount(2);
+
+	const offsets = () =>
+		plants.evaluateAll((els) =>
+			els.map((el) => Number.parseFloat(getComputedStyle(el).translate.split(' ')[1] ?? '0'))
+		);
+
+	// The page opts into smooth scrolling, which makes `scrollTo` async and the
+	// sampled offsets racy. Pin it to instant for the duration of the test.
+	await page.evaluate(() => {
+		document.documentElement.style.scrollBehavior = 'auto';
+	});
+
+	const scrollTo = async (top: number) => {
+		await page.evaluate((y) => window.scrollTo(0, y), top);
+		await page.waitForFunction((y) => Math.abs(window.scrollY - y) < 2, top);
+		await page.waitForTimeout(100);
+	};
+
+	const max = await page.evaluate(
+		() => document.documentElement.scrollHeight - window.innerHeight
+	);
+	await scrollTo(max);
+	const atBottom = await offsets();
+
+	await scrollTo(Math.max(0, max - 500));
+	const higherUp = await offsets();
+
+	expect(Math.abs(atBottom[0] - higherUp[0])).toBeGreaterThan(20);
+	expect(Math.abs(atBottom[1] - higherUp[1])).toBeGreaterThan(10);
 });
 
 test('music toggle mounts after reveal', async ({ page }) => {

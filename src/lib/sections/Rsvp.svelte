@@ -9,6 +9,18 @@
 <section class="relative overflow-hidden bg-champagne/30 px-6 py-24" use:scrollReveal>
 	<SectionEdge color="#dfd7d3" />
 
+	<!--
+		The response card's lace. Kept to a single, very faint field here rather
+		than repeated across the closing sections, so the middle of the page has
+		one texture moment instead of a pattern. The form sits on solid paper
+		above it, so the low contrast never touches the inputs.
+	-->
+	<div
+		class="pointer-events-none absolute inset-0 opacity-[0.022]"
+		style="background-image: url('/lace.svg'); background-size: 220px 220px;"
+		aria-hidden="true"
+	></div>
+
 	<div class="relative z-10 mx-auto flex max-w-md flex-col items-center text-center">
 		<p class="font-body text-[10px] font-medium tracking-[0.34em] text-gold-deep uppercase">
 			Kindly respond
