@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { wedding } from '$lib/lib/wedding';
+	import { parallax } from '$lib/actions/parallax';
 	import MonogramMedallion from './MonogramMedallion.svelte';
 	import Ornament from './Ornament.svelte';
 	import SectionEdge from './SectionEdge.svelte';
@@ -22,13 +23,15 @@
 		linework but gives it enough warmth to read at a glance.
 	-->
 	<div
-		class="footer-plant -bottom-10 -left-8 w-[78%] max-w-[26rem] opacity-[0.28] sm:w-[64%]"
+		class="footer-plant -bottom-10 -left-8 w-[78%] max-w-[26rem] opacity-[0.28] will-change-[translate] sm:w-[64%]"
 		style="--plant: url('/plants/plant_3.svg'); --ratio: 745 / 647"
+		use:parallax={{ speed: 90, max: 90 }}
 		aria-hidden="true"
 	></div>
 	<div
-		class="footer-plant -top-12 -right-8 hidden w-[54%] max-w-[20rem] -scale-x-100 opacity-[0.2] sm:block"
+		class="footer-plant -top-12 -right-8 hidden w-[54%] max-w-[20rem] -scale-x-100 opacity-[0.2] will-change-[translate] sm:block"
 		style="--plant: url('/plants/plant_1.svg'); --ratio: 640 / 725"
+		use:parallax={{ speed: 55, max: 60 }}
 		aria-hidden="true"
 	></div>
 
