@@ -62,6 +62,37 @@ test('footer botanicals drift as the page scrolls', async ({ page }) => {
 	expect(Math.abs(atBottom[1] - higherUp[1])).toBeGreaterThan(10);
 });
 
+test('hero drift ignores a toolbar-style viewport change', async ({ page }) => {
+	await page.goto('/');
+	await page.getByRole('button', { name: 'Open the invitation' }).click();
+	await expect(page.locator('[data-envelope]')).toHaveClass(/invisible/, { timeout: 10_000 });
+	await expect.poll(() => page.evaluate(() => document.body.style.overflow)).toBe('');
+
+	const layer = page.locator('div:has(> img[data-sprig])').first();
+	const translate = () => layer.evaluate((el) => getComputedStyle(el).translate);
+
+	await page.evaluate(() => {
+		document.documentElement.style.scrollBehavior = 'auto';
+		window.scrollTo(0, 300);
+	});
+	await page.waitForFunction(() => Math.abs(window.scrollY - 300) < 2);
+	await page.waitForTimeout(100);
+	const before = await translate();
+
+	// A phone toolbar retracting changes `innerHeight`. The action is meant to
+	// measure against the stable small viewport height, so the offset must not
+	// jump when the resize lands.
+	const shrunk = await page.evaluate(() => {
+		Object.defineProperty(window, 'innerHeight', { configurable: true, value: 640 });
+		window.dispatchEvent(new Event('resize'));
+		return window.innerHeight;
+	});
+	expect(shrunk).toBe(640);
+	await page.waitForTimeout(100);
+
+	expect(await translate()).toBe(before);
+});
+
 test('music toggle mounts after reveal', async ({ page }) => {
 	await page.goto('/');
 	await page.getByRole('button', { name: 'Open the invitation' }).click();
