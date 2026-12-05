@@ -26,7 +26,7 @@ test.describe('reduced motion', () => {
 test('footer botanicals drift as the page scrolls', async ({ page }) => {
 	await page.goto('/');
 	await page.getByRole('button', { name: 'Open the invitation' }).click();
-	await expect(page.locator('[data-envelope]')).toHaveClass(/invisible/, { timeout: 10_000 });
+	await expect(page.locator('[data-envelope]')).toHaveClass(/invisible/, { timeout: 20_000 });
 	await expect.poll(() => page.evaluate(() => document.body.style.overflow)).toBe('');
 
 	const plants = page.locator('footer .footer-plant');
@@ -65,7 +65,7 @@ test('footer botanicals drift as the page scrolls', async ({ page }) => {
 test('hero drift ignores a toolbar-style viewport change', async ({ page }) => {
 	await page.goto('/');
 	await page.getByRole('button', { name: 'Open the invitation' }).click();
-	await expect(page.locator('[data-envelope]')).toHaveClass(/invisible/, { timeout: 10_000 });
+	await expect(page.locator('[data-envelope]')).toHaveClass(/invisible/, { timeout: 20_000 });
 	await expect.poll(() => page.evaluate(() => document.body.style.overflow)).toBe('');
 
 	const layer = page.locator('div:has(> img[data-sprig])').first();

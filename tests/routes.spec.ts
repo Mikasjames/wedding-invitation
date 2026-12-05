@@ -86,7 +86,7 @@ test.describe('opening types', () => {
 		await page.goto('/envelope/');
 		await page.getByRole('button', { name: 'Open the invitation' }).click();
 		await expect(page.locator('[data-envelope]')).toHaveClass(/invisible/, {
-			timeout: 10_000
+			timeout: 20_000
 		});
 
 		// A real anchor so SvelteKit handles this as a client-side navigation.

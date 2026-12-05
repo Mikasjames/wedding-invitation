@@ -11,6 +11,7 @@
 		resolveCelebration,
 		type CelebrationKind
 	} from '$lib/lib/celebration';
+	import { DEFAULT_REVEAL_SPEED, revealSpeedFromSearch } from '$lib/lib/reveal-speed';
 	import { wedding } from '$lib/lib/wedding';
 	import CelebrationFx from './CelebrationFx.svelte';
 	import MusicToggle from './MusicToggle.svelte';
@@ -37,6 +38,8 @@
 
 	let reduced = $state(false);
 	let lowEnd = $state(browser ? isLowEnd() : false);
+	/** 1 plays the authored pacing; >1 stretches every phase of the open. */
+	let speed = $state(DEFAULT_REVEAL_SPEED);
 	let phase = $state<Phase>(reveal.opened ? 'gone' : 'closed');
 	let sealEl = $state<HTMLButtonElement | null>(null);
 	let guard = false;
@@ -60,11 +63,11 @@
 
 	/**
 	 * Scroll is handed back separately from the envelope being dismissed. Those
-	 * are different deadlines: the envelope is gone at ~3200ms, but the invitation
-	 * is still fading in until ~4100ms, so unlocking on `dismissed` showed the
-	 * scrollbar thumb over a half-faded page and let a stray scroll move content
-	 * that had not landed yet. Initialised from `reveal.opened` so a route entered
-	 * mid-reveal is already scrollable, matching how `phase` starts at `gone`.
+	 * are different deadlines: the envelope is gone well before the invitation
+	 * finishes fading in, so unlocking on `dismissed` showed the scrollbar thumb
+	 * over a half-faded page and let a stray scroll move content that had not
+	 * landed yet. Initialised from `reveal.opened` so a route entered mid-reveal
+	 * is already scrollable, matching how `phase` starts at `gone`.
 	 */
 	let scrolling = $state(reveal.opened);
 
@@ -72,28 +75,62 @@
 	const dismissed = $derived(phase === 'gone');
 	const leaving = $derived(phase === 'leaving' || phase === 'gone');
 
-	const timings = $derived(
-		reduced
-			? { flapDelay: 0, flap: 0, letter: 0, hold: 0, fade: 240, content: 0, contentFade: 240 }
-			: { flapDelay: 430, flap: 820, letter: 900, hold: 450, fade: 520, content: 2900, contentFade: 1200 }
-	);
-
-	/** Must match the transition duration in Sprig.svelte. */
-	const SPRIG_FADE = 900;
+	/** Authored timing stretched by the pacing multiplier, in whole ms. */
+	const paced = (ms: number) => Math.round(ms * speed);
 
 	/**
-	 * How far ahead of that landing the plants unfurl. Pinning their end to the end
-	 * of the invitation fade left them trailing it, only starting once the text was
-	 * already mostly surfaced.
+	 * Pacing for the open. `speed` stretches every animation, including the
+	 * plants' own unfurl, and the resulting numbers are handed to the
+	 * stylesheet as custom properties so the CSS transitions cannot drift from
+	 * the timer schedule. The settle buffers in `handleOpen` and `SCROLL_TAIL`
+	 * are slack, not animation, so they stay fixed.
 	 */
-	const SPRIG_LEAD = 250;
-
-	// The plants live inside the content wrapper, so their entrance has to land
-	// with the invitation's fade. At the curtain's 1150ms they finished at 2050ms,
-	// entirely behind the closed envelope, and simply popped in already grown.
-	const sprigDelay = $derived(
-		Math.max(0, timings.content + timings.contentFade - SPRIG_FADE - SPRIG_LEAD)
+	const timings = $derived(
+		reduced
+			? {
+					flapDelay: 0,
+					flap: 0,
+					letter: 0,
+					hold: 0,
+					fade: 240,
+					sealExit: 240,
+					content: 0,
+					contentFade: 240,
+					sprigFade: 240,
+					sprigLead: 0,
+					sprigStagger: 0
+				}
+			: {
+					flapDelay: paced(430),
+					flap: paced(820),
+					letter: paced(900),
+					hold: paced(450),
+					fade: paced(520),
+					sealExit: paced(420),
+					content: paced(2900),
+					contentFade: paced(1200),
+					sprigFade: paced(900),
+					sprigLead: paced(250),
+					sprigStagger: paced(140)
+				}
 	);
+
+	/**
+	 * The plants unfurl alongside the invitation's fade rather than trailing it:
+	 * they start a beat after it begins and land just before it ends. Scaling
+	 * both the fade and the lead keeps that relationship at any `speed`, so the
+	 * hero does not surface alone and then wait for the botanicals.
+	 */
+	const sprigDelay = $derived(
+		Math.max(0, timings.content + timings.contentFade - timings.sprigFade - timings.sprigLead)
+	);
+
+	/**
+	 * The entrance delay is spent once the invitation has surfaced. Clearing it
+	 * lets a later resize or rotation apply the plants' responsive opacity
+	 * straight away instead of waiting out the entrance again.
+	 */
+	let sprigSettled = $state(false);
 
 	/**
 	 * The scrollbar is handed back by the content's `transitionend`, so it always
@@ -112,9 +149,15 @@
 	/** Reduced motion has no transition to wait for, so the fallback is the unlock. */
 	const scrollFallbackAt = $derived(reduced ? scrollUnlockAt : scrollUnlockAt + SCROLL_FALLBACK);
 
+	function unlockScroll() {
+		scrolling = true;
+		sprigSettled = true;
+	}
+
 	onMount(() => {
 		reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 		celebrationOverride = celebrationFromSearch(window.location.search, celebration);
+		speed = revealSpeedFromSearch(window.location.search);
 
 		sealEl?.focus({ preventScroll: true });
 
@@ -127,7 +170,7 @@
 		if (event.target !== event.currentTarget) return;
 		if (event.propertyName !== 'opacity') return;
 		if (!reveal.opened) return;
-		scrolling = true;
+		unlockScroll();
 	}
 
 	function handleOpen() {
@@ -148,7 +191,7 @@
 			phase = 'leaving';
 			goneAt = timings.fade + 40;
 			timers.push(setTimeout(() => (phase = 'gone'), goneAt));
-			timers.push(setTimeout(() => (scrolling = true), scrollFallbackAt));
+			timers.push(setTimeout(unlockScroll, scrollFallbackAt));
 			return;
 		}
 
@@ -162,7 +205,7 @@
 		timers.push(setTimeout(() => (phase = 'letter'), letterAt));
 		timers.push(setTimeout(() => (phase = 'leaving'), leavingAt));
 		timers.push(setTimeout(() => (phase = 'gone'), goneAt));
-		timers.push(setTimeout(() => (scrolling = true), scrollFallbackAt));
+		timers.push(setTimeout(unlockScroll, scrollFallbackAt));
 	}
 
 	$effect(() => {
@@ -187,7 +230,9 @@
 			: 'pointer-events-none scale-[0.985] opacity-0'}"
 		style="transition-duration: {timings.contentFade}ms;
 		       transition-delay: {timings.content}ms;
-		       --sprig-delay: {sprigDelay}ms"
+		       --sprig-delay: {sprigSettled ? 0 : sprigDelay}ms;
+		       --sprig-duration: {timings.sprigFade}ms;
+		       --sprig-stagger: {timings.sprigStagger}ms"
 	>
 		{@render children?.()}
 	</div>
@@ -203,7 +248,13 @@
 		aria-modal="true"
 		aria-label="Wedding invitation — press the seal to open"
 	>
-		<div class="scene absolute inset-0" class:is-leaving={leaving} class:low-end={lowEnd}>
+		<div
+			class="scene absolute inset-0"
+			class:is-leaving={leaving}
+			class:low-end={lowEnd}
+			style="--flap-duration: {timings.flap}ms; --letter-duration: {timings.letter}ms;
+			       --leave-duration: {timings.fade}ms; --seal-exit: {timings.sealExit}ms"
+		>
 			<div class="paper absolute inset-0" aria-hidden="true"></div>
 
 			<div class="folds absolute inset-0">
@@ -303,8 +354,8 @@
 
 		--column: min(86vw, 60svh, 460px);
 		transition:
-			opacity 520ms var(--ease-luxury, cubic-bezier(0.22, 1, 0.36, 1)),
-			transform 520ms var(--ease-luxury, cubic-bezier(0.22, 1, 0.36, 1));
+			opacity var(--leave-duration, 520ms) var(--ease-luxury, cubic-bezier(0.22, 1, 0.36, 1)),
+			transform var(--leave-duration, 520ms) var(--ease-luxury, cubic-bezier(0.22, 1, 0.36, 1));
 	}
 
 	/*
@@ -406,7 +457,8 @@
 		 * rather than while it is still sitting in the envelope.
 		 */
 		transition:
-			transform 900ms var(--ease-luxury, cubic-bezier(0.22, 1, 0.36, 1)) 80ms,
+			transform var(--letter-duration, 900ms) var(--ease-luxury, cubic-bezier(0.22, 1, 0.36, 1))
+				80ms,
 			box-shadow 1ms linear 80ms;
 		will-change: transform;
 	}
@@ -517,7 +569,8 @@
 	.envelope[data-phase='letter'] .flap,
 	.envelope[data-phase='leaving'] .flap,
 	.envelope[data-phase='gone'] .flap {
-		animation: flap-open 820ms var(--ease-silk, cubic-bezier(0.65, 0, 0.35, 1)) forwards;
+		animation: flap-open var(--flap-duration, 820ms) var(--ease-silk, cubic-bezier(0.65, 0, 0.35, 1))
+			forwards;
 	}
 
 	@keyframes flap-open {
@@ -594,8 +647,8 @@
 		aspect-ratio: 432 / 446;
 		border-radius: 9999px;
 		transition:
-			transform 420ms var(--ease-luxury, cubic-bezier(0.22, 1, 0.36, 1)),
-			opacity 420ms ease-out;
+			transform var(--seal-exit, 420ms) var(--ease-luxury, cubic-bezier(0.22, 1, 0.36, 1)),
+			opacity var(--seal-exit, 420ms) ease-out;
 	}
 
 	/* Same box as the seal, so the bloom and shards originate on the wax. */

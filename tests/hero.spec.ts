@@ -10,7 +10,27 @@ interface Box {
 async function revealHero(page: Page) {
 	await page.goto('/');
 	await page.getByRole('button', { name: 'Open the invitation' }).click();
-	await expect(page.locator('[data-envelope]')).toHaveClass(/invisible/, { timeout: 10_000 });
+	await expect(page.locator('[data-envelope]')).toHaveClass(/invisible/, { timeout: 20_000 });
+}
+
+/**
+ * The plants unfurl with the invitation's fade, which outlasts the envelope.
+ * Wait for the content to finish surfacing and the scrollbar to come back
+ * before measuring anything the entrance moves.
+ */
+async function settleHero(page: Page) {
+	await revealHero(page);
+
+	await expect
+		.poll(
+			() =>
+				page.evaluate(() =>
+					Number(getComputedStyle(document.querySelector<HTMLElement>('[data-reveal]')!).opacity)
+				),
+			{ timeout: 20_000 }
+		)
+		.toBe(1);
+	await expect.poll(() => page.evaluate(() => document.body.style.overflow)).toBe('');
 }
 
 function sprigs(page: Page): Locator {
@@ -152,7 +172,7 @@ test.describe('hero plants', () => {
 	 */
 	test('span the hero on a phone rather than sitting in a corner', async ({ page }) => {
 		await page.setViewportSize({ width: 375, height: 812 });
-		await revealHero(page);
+		await settleHero(page);
 
 		const hero = await page.locator('section').first().boundingBox();
 		const boxes = await plantRects(page);
@@ -175,9 +195,12 @@ test.describe('hero plants', () => {
 	// 1000px-tall screen they meet nearer 555px. 375 and 900 are in the sweep as
 	// regression guards for the bands that were already right.
 	test('never cross each other, at any width', async ({ page }) => {
+		// One settle is enough; resizing does not replay the reveal.
+		await page.setViewportSize({ width: 375, height: 900 });
+		await settleHero(page);
+
 		for (const width of [375, 520, 560, 600, 639, 900]) {
 			await page.setViewportSize({ width, height: 900 });
-			await revealHero(page);
 
 			const [top, bottom] = await plantRects(page);
 
@@ -196,7 +219,7 @@ test.describe('hero plants', () => {
 	// side of the text, and lets them run at full strength from `sm` up.
 	test('hold back on a phone and run at full strength on a wide screen', async ({ page }) => {
 		await page.setViewportSize({ width: 375, height: 812 });
-		await revealHero(page);
+		await settleHero(page);
 		await expect.poll(() => opacities(page), { timeout: 10_000 }).toEqual([0.55, 0.55]);
 
 		await page.setViewportSize({ width: 1440, height: 900 });
@@ -221,7 +244,7 @@ test.describe('hero plants', () => {
 	 */
 	test('sit behind the type rather than over it', async ({ page }) => {
 		await page.setViewportSize({ width: 375, height: 812 });
-		await revealHero(page);
+		await settleHero(page);
 
 		const layers = await page.evaluate(() => {
 			const plants = document.querySelector('img[data-sprig]')?.parentElement;
