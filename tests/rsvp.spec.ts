@@ -50,7 +50,7 @@ test.describe('entering a code', () => {
 		await page.goto('/');
 
 		await page.getByRole('button', { name: 'Open the invitation' }).click();
-		await expect(page.locator('[data-envelope]')).toHaveClass(/invisible/, { timeout: 10_000 });
+		await expect(page.locator('[data-envelope]')).toHaveClass(/invisible/, { timeout: 20_000 });
 
 		await expect(page.locator('[data-rsvp]')).toBeVisible();
 		await expect(page.getByRole('heading', { name: 'Enter your code' })).toBeVisible();

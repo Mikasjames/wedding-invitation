@@ -29,7 +29,7 @@ async function revealTimings(page: import('@playwright/test').Page) {
 	return await page.evaluate(async () => {
 		const content = document.querySelector<HTMLElement>('[data-reveal]')!;
 		const t0 = performance.now();
-		const timeout = 8000;
+		const timeout = 20_000;
 
 		return await new Promise<{ settledAt: number; unlockedAt: number }>((resolve) => {
 			let settledAt = Infinity;
@@ -113,8 +113,8 @@ test('the scrollbar waits for the invitation to finish surfacing', async ({ page
 
 	const { settledAt, unlockedAt } = await revealTimings(page);
 
-	expect(settledAt, 'content settled').toBeLessThan(8000);
-	expect(unlockedAt, 'scrollbar appeared').toBeLessThan(8000);
+	expect(settledAt, 'content settled').toBeLessThan(20_000);
+	expect(unlockedAt, 'scrollbar appeared').toBeLessThan(20_000);
 	expect(unlockedAt, 'scrollbar appeared').toBeGreaterThanOrEqual(settledAt);
 });
 
@@ -131,7 +131,7 @@ test('the page cannot scroll while the invitation is still surfacing', async ({
 	// Mid-fade: the invitation is visible but the fade is still running.
 	await expect
 		.poll(() => page.evaluate(() => Number(getComputedStyle(document.querySelector('[data-reveal]')!).opacity)), {
-			timeout: 8000
+			timeout: 20_000
 		})
 		.toBeGreaterThan(0.05);
 
@@ -139,6 +139,36 @@ test('the page cannot scroll while the invitation is still surfacing', async ({
 	await page.waitForTimeout(100);
 
 	expect(await page.evaluate(() => window.scrollY)).toBe(0);
+});
+
+// The plants live inside the content wrapper, so their entrance has to land
+// with that fade rather than after it. Leaving the sprigs at their authored
+// duration while the content fade stretched pushed the botanicals back almost
+// two seconds, so the hero surfaced alone and then waited for them.
+test('the plants arrive with the invitation, not after it', async ({ page }) => {
+	await page.goto('/envelope/');
+
+	const { contentStart, contentEnd, sprigStart, sprigEnd } = await page.evaluate(() => {
+		const toMs = (value: string) => parseFloat(value) * (value.includes('ms') ? 1 : 1000);
+		const content = document.querySelector<HTMLElement>('[data-reveal]')!;
+		const sprig = document.querySelector<HTMLElement>('[data-sprig="bottom-left"]')!;
+
+		const contentStyle = getComputedStyle(content);
+		const sprigStyle = getComputedStyle(sprig);
+		const contentStart = toMs(contentStyle.transitionDelay);
+		const sprigStart = toMs(sprigStyle.transitionDelay);
+
+		return {
+			contentStart,
+			contentEnd: contentStart + toMs(contentStyle.transitionDuration),
+			sprigStart,
+			sprigEnd: sprigStart + toMs(sprigStyle.transitionDuration)
+		};
+	});
+
+	// A beat after the hero starts, rather than a separate wait.
+	expect(sprigStart - contentStart, 'plants are not left behind').toBeLessThan(600);
+	expect(sprigEnd, 'plants land before the fade ends').toBeLessThanOrEqual(contentEnd);
 });
 
 // The curtain reveal has its own deadline and was already unlocking after its

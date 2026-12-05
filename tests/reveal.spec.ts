@@ -9,7 +9,7 @@ test('seal click reveals the invitation', async ({ page }) => {
 	await seal.click();
 
 	await expect(page.locator('[data-envelope]')).toHaveClass(/invisible/, {
-		timeout: 10_000
+		timeout: 20_000
 	});
 	await expect(page.getByText('Save the date')).toBeVisible();
 });
