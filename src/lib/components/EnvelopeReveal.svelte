@@ -96,20 +96,21 @@
 	);
 
 	/**
-	 * Wait out the invitation's fade before handing back the scrollbar. `goneAt`
-	 * stays a floor, so should the envelope ever outlast the content, the unlock
-	 * still does not arrive early.
-	 *
-	 * The tail matters: `content + contentFade` is the transition's *nominal* end,
-	 * but the transition does not begin when the seal is clicked. Svelte flushes
-	 * the class change a frame or two later, so scheduling on the nominal end put
-	 * the unlock fractionally ahead of the fade it was meant to wait for.
+	 * The scrollbar is handed back by the content's `transitionend`, so it always
+	 * follows the fade itself rather than a timer that can run ahead of it when
+	 * the main thread is busy. `goneAt` stays a floor, so the envelope can never
+	 * outlast the content, and the timer is only a fallback for the reduced-motion
+	 * path (where the transition is removed) or a transition that never reports.
 	 */
 	const SCROLL_TAIL = 120;
+	const SCROLL_FALLBACK = 1200;
 
 	const scrollUnlockAt = $derived(
 		Math.max(goneAt, timings.content + timings.contentFade + SCROLL_TAIL)
 	);
+
+	/** Reduced motion has no transition to wait for, so the fallback is the unlock. */
+	const scrollFallbackAt = $derived(reduced ? scrollUnlockAt : scrollUnlockAt + SCROLL_FALLBACK);
 
 	onMount(() => {
 		reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -121,6 +122,13 @@
 			for (const t of timers) clearTimeout(t);
 		};
 	});
+
+	function handleContentTransitionEnd(event: TransitionEvent) {
+		if (event.target !== event.currentTarget) return;
+		if (event.propertyName !== 'opacity') return;
+		if (!reveal.opened) return;
+		scrolling = true;
+	}
 
 	function handleOpen() {
 		if (guard) return;
@@ -140,7 +148,7 @@
 			phase = 'leaving';
 			goneAt = timings.fade + 40;
 			timers.push(setTimeout(() => (phase = 'gone'), goneAt));
-			timers.push(setTimeout(() => (scrolling = true), scrollUnlockAt));
+			timers.push(setTimeout(() => (scrolling = true), scrollFallbackAt));
 			return;
 		}
 
@@ -154,7 +162,7 @@
 		timers.push(setTimeout(() => (phase = 'letter'), letterAt));
 		timers.push(setTimeout(() => (phase = 'leaving'), leavingAt));
 		timers.push(setTimeout(() => (phase = 'gone'), goneAt));
-		timers.push(setTimeout(() => (scrolling = true), scrollUnlockAt));
+		timers.push(setTimeout(() => (scrolling = true), scrollFallbackAt));
 	}
 
 	$effect(() => {
@@ -171,6 +179,7 @@
 	<div
 		data-reveal
 		inert={!reveal.opened}
+		ontransitionend={handleContentTransitionEnd}
 		class="transition-[opacity,transform] ease-luxury
 		       motion-reduce:transition-none
 		       {reveal.opened
