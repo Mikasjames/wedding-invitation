@@ -28,6 +28,10 @@ artwork/names.svg            VTracer trace of the names, 3371x2269, 17 paths
   -> node artwork/build-names.mjs       single ink, transparent, cropped to ink
   -> pnpm dlx svgo --config artwork/svgo-trace.config.mjs static/names.svg
 static/names.svg             6.2 KB
+
+artwork/gcash-qr-source.jpg  GCash "My QR" screenshot, 1036x2000
+  -> node artwork/build-gcash-qr.mjs  decode, re-encode, re-composite badge
+static/images/gcash-qr.png   650x650, 57 modules + badge, 27 KB
 ```
 
 All steps are idempotent: re-running them from the originals reproduces the
@@ -228,3 +232,59 @@ above, and the reason the cut has to sit below the band rather than above it.
 curve rather than understate it. The box is at most a unit or two larger than
 the true ink, so it never clips, and it keeps the script independent of any
 hand-measured numbers.
+
+## The GCash QR
+
+`gcash-qr-source.jpg` is the GCash "My QR" screenshot the couple supplied. The
+screenshot is the archived source, but it is **not** what the site ships.
+
+`static/images/gcash-qr.png` is rebuilt by `build-gcash-qr.mjs`, which:
+
+1. decodes the screenshot's payload with `zbarimg`,
+2. re-encodes it with `qrencode` at ECC level H, 10px per module and the
+   standard four-module quiet zone (version 10, 650x650),
+3. lifts the InstaPay badge out of the screenshot and composites it back on,
+4. decodes the result again and refuses to write it if the payload differs.
+
+**The symbol is re-encoded because the screenshot does not survive rescaling.**
+Its modules are the output of a resampled JPEG, so their edges are soft and
+uneven. Cropped and binarised, it still decoded at full size, but browser
+rescales failed `zbar` at many of the size/DPR combinations tested between 176
+and 260 CSS pixels. The re-encoded symbol decoded at every one. A phone camera
+is more forgiving than `zbar`, but the QR is the one image on the page that has
+to work, so it is not worth spending that margin.
+
+**The badge is composited back rather than dropped.** It is part of what makes
+the QR read as trustworthily GCash. The white rounded square is 15 modules
+across — the screenshot's own badge, measured against its 57 modules — and the
+InstaPay mark is cropped from `120x109+459+594`, which is the mark plus a little
+of its white background. That crop is deliberately kept inside the badge, so no
+QR modules from the screenshot are carried over. The `-fuzz 8% -opaque white`
+pass turns the screenshot's off-white JPEG background pure white before it is
+pasted, otherwise a faint rectangle would show against the regenerated symbol.
+
+With the badge in place, `zbar` needs a bilevel image to decode at some rescaled
+sizes. That is a property of `zbar`'s thresholding, not of the QR: ZXing, the
+decoder most phone and desktop scanner apps use, reads the raw renders at 195px
+and 260px on DPR 1, 2 and 3, with the page's grain overlay in place. Keep both
+checks — `zbar` on the native file, ZXing on the rendered page — when changing
+the badge size or the display size. The payload check in the build runs on the
+native 650px file, before any rescaling.
+
+Requires ImageMagick, `zbarimg` and `qrencode`. Rebuild with:
+
+```sh
+node artwork/build-gcash-qr.mjs
+```
+
+Then confirm the rebuilt file and the screenshot still carry the same payload:
+
+```sh
+zbarimg --quiet --raw static/images/gcash-qr.png | tr -d '\n' \
+  | diff - <(zbarimg --quiet --raw artwork/gcash-qr-source.jpg | tr -d '\n')
+```
+
+Replacing the QR means replacing `gcash-qr-source.jpg`. If the new screenshot
+frames the badge differently, update `LOGO` and `BADGE_MODULES` at the top of
+the script — the comment there explains the measurements. The rendered symbol
+must stay black on white. Do not tint it with the page palette.
