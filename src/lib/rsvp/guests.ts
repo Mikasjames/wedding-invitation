@@ -3,7 +3,7 @@
 // will not guess an extension. Vite and TypeScript both handle it either way.
 import { CODE_LENGTH, generateCode, normalizeCode } from './codes.ts';
 import { MAX_CUSTOM_MESSAGE } from './message.ts';
-import type { Side } from './types.ts';
+import type { AttendanceMode, Side } from './types.ts';
 
 /** One row of `data/guests.csv`, after validation. */
 export interface GuestSeed {
@@ -12,6 +12,8 @@ export interface GuestSeed {
 	code: string;
 	householdName: string;
 	side: Side;
+	/** How this household is invited to attend. */
+	attendanceMode: AttendanceMode;
 	seatsAllocated: number;
 	contactEmail: string | null;
 	notes: string;
@@ -48,10 +50,14 @@ const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 const TRUTHY = new Set(['yes', 'y', 'true', '1', 'active', 'invited']);
 const FALSY = new Set(['no', 'n', 'false', '0', 'archived', 'inactive']);
 
+const IN_PERSON = new Set(['in-person', 'inperson', 'in person', 'venue', 'onsite', 'on-site']);
+const ZOOM = new Set(['zoom', 'online', 'virtual']);
+
 /** The header the couple is given, and the two columns that are not optional. */
 export const REQUIRED_COLUMNS = ['household', 'seats'] as const;
 export const OPTIONAL_COLUMNS = [
 	'side',
+	'attendance',
 	'code',
 	'email',
 	'notes',
@@ -83,6 +89,7 @@ export function ownerFields(guest: HouseholdSeed) {
 		schemaVersion: SCHEMA_VERSION,
 		householdName: guest.householdName,
 		side: guest.side,
+		attendanceMode: guest.attendanceMode,
 		seatsAllocated: guest.seatsAllocated,
 		// From the spreadsheet, not hardcoded: this is written on every seed, so a
 		// literal would silently re-invite anyone archived in the console.
@@ -242,6 +249,14 @@ export function validateGuests(rows: string[][]): {
 		const side = (cells[at('side')] ?? '').toLowerCase() || 'both';
 		if (!SIDES.has(side)) fail(`\`side\` is "${side}" — use bride, groom or both.`);
 
+		const rawAttendance = (cells[at('attendance')] ?? cells[at('mode')] ?? '').trim().toLowerCase();
+		let attendanceMode: AttendanceMode = 'in-person';
+		if (rawAttendance) {
+			if (IN_PERSON.has(rawAttendance)) attendanceMode = 'in-person';
+			else if (ZOOM.has(rawAttendance)) attendanceMode = 'zoom';
+			else fail(`\`attendance\` is "${rawAttendance}" — use in-person or zoom.`);
+		}
+
 		const rawEmail = (cells[at('email')] ?? '').trim();
 		if (rawEmail && !isValidEmail(rawEmail)) {
 			fail(`\`email\` is "${rawEmail}", which does not look like an address.`);
@@ -291,6 +306,7 @@ export function validateGuests(rows: string[][]): {
 			code,
 			householdName,
 			side: side as GuestSeed['side'],
+			attendanceMode,
 			seatsAllocated: seats,
 			contactEmail: rawEmail || null,
 			notes: cells[at('notes')] ?? '',
@@ -313,15 +329,20 @@ export function summarise(guests: GuestSeed[]): {
 	households: number;
 	seats: number;
 	bySide: Record<Side, number>;
+	byAttendance: Record<AttendanceMode, number>;
 } {
 	const bySide: Record<Side, number> = { bride: 0, groom: 0, both: 0 };
+	const byAttendance: Record<AttendanceMode, number> = { 'in-person': 0, zoom: 0 };
 
-	for (const guest of guests) bySide[guest.side] += 1;
+	for (const guest of guests) {
+		bySide[guest.side] += 1;
+		byAttendance[guest.attendanceMode] += 1;
+	}
 
 	const seats = guests.reduce(
 		(total, guest) => (Number.isFinite(guest.seatsAllocated) ? total + guest.seatsAllocated : total),
 		0
 	);
 
-	return { households: guests.length, seats, bySide };
+	return { households: guests.length, seats, bySide, byAttendance };
 }

@@ -199,7 +199,8 @@ describe('summarise', () => {
 		expect(summarise(guests)).toEqual({
 			households: 3,
 			seats: 12,
-			bySide: { bride: 1, groom: 1, both: 1 }
+			bySide: { bride: 1, groom: 1, both: 1 },
+			byAttendance: { 'in-person': 3, zoom: 0 }
 		});
 	});
 
@@ -316,6 +317,7 @@ describe('the invitation column', () => {
 const HOUSEHOLD = {
 	householdName: 'Dela Cruz Family',
 	side: 'bride' as const,
+	attendanceMode: 'in-person' as const,
 	seatsAllocated: 4,
 	active: true,
 	contactEmail: 'jc@example.com',

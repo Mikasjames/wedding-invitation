@@ -129,8 +129,14 @@ const SITE = await siteUrl();
  */
 const DATABASE_ID = process.env.PUBLIC_FIRESTORE_DATABASE_ID || '(default)';
 
-const message = (household, seats, code) =>
-	invitationMessage({ household, seats, code, site: SITE });
+const message = (guest) =>
+	invitationMessage({
+		household: guest.householdName,
+		seats: guest.seatsAllocated,
+		code: guest.code,
+		site: SITE,
+		attendanceMode: guest.attendanceMode
+	});
 
 // ---------------------------------------------------------------------------
 // Firestore
@@ -227,6 +233,9 @@ async function main() {
 	console.log(`\n${totals.households} households, ${totals.seats} seats total`);
 	console.log(
 		`  bride ${totals.bySide.bride} · groom ${totals.bySide.groom} · both ${totals.bySide.both}`
+	);
+	console.log(
+		`  in-person ${totals.byAttendance['in-person']} · zoom ${totals.byAttendance.zoom}`
 	);
 	console.log(`  database: ${DATABASE_ID}`);
 
@@ -329,13 +338,14 @@ async function main() {
 	await mkdir(dirname(OUTPUT), { recursive: true });
 
 	const rows = [
-		['code', 'household', 'seats', 'link', 'message'],
+		['code', 'household', 'attendance', 'seats', 'link', 'message'],
 		...invited.map((guest) => [
 			guest.code,
 			guest.householdName,
+			guest.attendanceMode,
 			String(guest.seatsAllocated),
 			invitationLink(SITE, guest.code),
-			message(guest.householdName, guest.seatsAllocated, guest.code)
+			message(guest)
 		])
 	];
 

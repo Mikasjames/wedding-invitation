@@ -1,4 +1,5 @@
 import { wedding } from '../lib/wedding.ts';
+import type { AttendanceMode } from './types.ts';
 
 /** What a household needs before an invitation can be written for it. */
 export interface InvitationInput {
@@ -17,6 +18,9 @@ export interface InvitationInput {
 	 * link has to be the one that actually works.
 	 */
 	site: string;
+
+	/** How this household is invited to attend. Defaults to in-person. */
+	attendanceMode?: AttendanceMode;
 
 	/**
 	 * This household's own wording, replacing the shared template entirely.
@@ -71,10 +75,17 @@ export function invitationLink(site: string, code: string): string {
  * count is worse than a wrong number anywhere else — there is no second place to
  * notice it.
  *
- * The wording itself comes from `wedding.rsvp.invitation` rather than from here,
- * so the couple can reword it without editing code.
+ * The wording itself comes from `wedding.rsvp.invitation` (or its zoom variant)
+ * rather than from here, so the couple can reword it without editing code.
  */
-export function invitationMessage({ household, seats, code, site, custom }: InvitationInput): string {
+export function invitationMessage({
+	household,
+	seats,
+	code,
+	site,
+	attendanceMode = 'in-person',
+	custom
+}: InvitationInput): string {
 	const values = {
 		household,
 		names: wedding.names,
@@ -92,11 +103,24 @@ export function invitationMessage({ household, seats, code, site, custom }: Invi
 		seats: `${seats} ${seats === 1 ? 'seat' : 'seats'}`
 	};
 
-	const { greeting, invitation, deadline, access, code: codeLine } = wedding.rsvp.invitation;
-
 	const own = custom?.trim();
 
 	if (own) return withAccess(renderTemplate(own, values), values);
+
+	if (attendanceMode === 'zoom') {
+		const { greeting, invitation, deadline, access, code: codeLine, zoomNote } = wedding.rsvp.zoomInvitation;
+
+		return (
+			`${renderTemplate(greeting, values)}\n\n` +
+			`${renderTemplate(invitation, values)}\n` +
+			`${renderTemplate(zoomNote, values)}\n` +
+			`${renderTemplate(deadline, values)}\n\n` +
+			`${renderTemplate(access, values)}\n` +
+			renderTemplate(codeLine, values)
+		);
+	}
+
+	const { greeting, invitation, deadline, access, code: codeLine } = wedding.rsvp.invitation;
 
 	return (
 		`${renderTemplate(greeting, values)}\n\n` +

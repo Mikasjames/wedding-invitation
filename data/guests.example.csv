@@ -1,7 +1,7 @@
-household,side,seats,code,email,notes,invitation,active
-Dela Cruz Family,bride,4,,jc@example.com,,"Hi {household}! It has been years — we would be so glad you could come.",yes
-Santos Mark & Date,groom,2,,ms@example.com,"One child seat, not a booster",,yes
-Reyes - Tiong & Chika,both,6,,,,,yes
-Aguinaldo Family,bride,3,,,,,yes
-"Lim, Maria Cristina",bride,2,,ma@example.com,"Also known as Ma. Cristing",,yes
-Santos - dropped,bride,2,,,,,no
+household,side,attendance,seats,code,email,notes,invitation,active
+Dela Cruz Family,bride,in-person,4,,jc@example.com,,"Hi {household}! It has been years — we would be so glad you could come.",yes
+Santos Mark & Date,groom,zoom,2,,ms@example.com,"Joining online",,yes
+Reyes - Tiong & Chika,both,in-person,6,,,,,yes
+Aguinaldo Family,bride,zoom,3,,,,,yes
+"Lim, Maria Cristina",bride,in-person,2,,ma@example.com,"Also known as Ma. Cristing",,yes
+Santos - dropped,bride,in-person,2,,,,,no

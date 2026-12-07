@@ -96,6 +96,12 @@ export const wedding = {
 			description: 'Dinner, speeches, dancing, and karaoke.'
 		}
 	],
+
+	zoom: {
+		title: 'Join via Zoom',
+		description: 'We would love to have you with us online.',
+		note: 'Zoom meeting details will be provided later.'
+	},
 dressCode: {
 		title: 'Barong Tagalog / Filipiniana',
 		description: 'Formal barong or Filipiniana in any of the shades below.',
@@ -104,7 +110,6 @@ dressCode: {
 		palette: [
 			{ name: 'Dusty Blue', hex: '#8c9fb1' },
 			{ name: 'Ivory', hex: '#f2ebe1' },
-			{ name: 'Powder Blue', hex: '#c8d5e1' },
 			{ name: 'Champagne', hex: '#e3cfb1' },
 			{ name: 'Slate Blue', hex: '#5d7890' }
 		]
@@ -145,6 +150,17 @@ dressCode: {
 			deadline: 'Kindly reply by {deadline}.',
 			access: 'Your invitation: {link}',
 			code: 'Your code: {code} — {seats} reserved for you.'
+		},
+
+		/** Zoom-only variant of the invitation message. */
+		zoomInvitation: {
+			greeting: 'Hi {household}!',
+			invitation:
+				'{names} are getting married and would love for you to join us via Zoom.',
+			deadline: 'Kindly reply by {deadline}.',
+			access: 'Your invitation: {link}',
+			code: 'Your code: {code} — space for {seats} to join online.',
+			zoomNote: 'Zoom meeting details will be provided later.'
 		},
 
 		/**

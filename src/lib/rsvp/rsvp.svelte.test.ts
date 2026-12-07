@@ -11,6 +11,7 @@ function household(overrides: Partial<Rsvp> = {}): Rsvp {
 		schemaVersion: 1,
 		householdName: 'Dela Cruz Family',
 		side: 'bride',
+		attendanceMode: 'in-person',
 		seatsAllocated: 4,
 		active: true,
 		contactEmail: null,
