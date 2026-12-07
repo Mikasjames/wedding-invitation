@@ -22,11 +22,11 @@
 	<SectionEdge />
 
 	<div class="relative z-10 mx-auto flex max-w-3xl flex-col items-center text-center">
-		<div use:scrollReveal>
+		<div class="flex flex-col items-center" use:scrollReveal>
 			<p class="font-body text-[10px] font-medium tracking-[0.34em] text-gold-deep uppercase">
 				{isZoom ? 'Join Online' : 'The Day'}
 			</p>
-			<MonogramMedallion class="my-6 h-16 w-16 text-lg" />
+			<MonogramMedallion class="my-6 h-20 w-20 text-lg" />
 		</div>
 
 		{#if isZoom}

@@ -36,7 +36,7 @@
 	></div>
 
 	<div class="relative z-10 mx-auto flex max-w-md flex-col items-center text-center">
-		<MonogramMedallion class="h-16 w-16 text-xl" tone="ivory" />
+		<MonogramMedallion class="h-20 w-20 text-lg" tone="ivory" />
 
 		<p class="mt-7 font-names text-[2.15rem] leading-none text-champagne">With love,</p>
 		<p class="mt-2 font-display text-2xl tracking-[0.08em] text-ivory">{wedding.names}</p>
