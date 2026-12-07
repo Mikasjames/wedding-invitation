@@ -297,7 +297,7 @@
 					<textarea
 						rows="3"
 						bind:value={rsvp.message}
-						placeholder="Congratulations, or a note about the seating"
+						placeholder="Congratulations"
 						class="w-full rounded-2xl border border-gold/30 bg-ivory px-5 py-3 font-body text-sm text-ink placeholder:text-ink/40"
 					></textarea>
 				</label>
