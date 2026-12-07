@@ -11,7 +11,7 @@
 	<div class="relative z-10 mx-auto flex max-w-md flex-col items-center text-center">
 		<div use:scrollReveal>
 			<p class="font-body text-[10px] font-medium tracking-[0.34em] text-gold-deep uppercase">
-				Registry
+				Gifts
 			</p>
 			<Ornament class="my-6" reveal />
 			<p class="font-display text-lg text-ink/70">
@@ -19,32 +19,42 @@
 			</p>
 		</div>
 
-		<div class="mt-8 flex flex-col gap-4">
-			{#each wedding.registry as item, i}
-				<a
-					use:scrollReveal={{ delay: i * 70, variant: 'up' }}
-					href={item.url}
-					target="_blank"
-					rel="noopener noreferrer"
-					class="group inline-flex items-center justify-center gap-2.5 font-body text-[11px] font-medium tracking-[0.28em] text-gold-deep uppercase underline-offset-4 hover:underline"
+		<!--
+			The QR is shown at its own black-on-white contrast, with no opacity,
+			filter or colour treatment: it is the one element on the page that has
+			to survive a scan. The source file already carries a white quiet zone.
+		-->
+		<figure
+			use:scrollReveal={{ delay: 120, variant: 'scale' }}
+			class="mt-9 flex flex-col items-center border border-gold/25 bg-white px-7 pt-7 pb-6 shadow-luxe"
+		>
+			<img
+				src={wedding.gcash.qr}
+				alt="GCash QR code — scan with the GCash app to send a gift to {wedding.names}"
+				width="650"
+				height="650"
+				loading="lazy"
+				decoding="async"
+				class="h-[195px] w-[195px] sm:h-[260px] sm:w-[260px]"
+			/>
+			<figcaption class="mt-5 flex flex-col items-center">
+				<p class="font-body text-[10px] font-medium tracking-[0.34em] text-gold-deep uppercase">
+					{wedding.gcash.label}
+				</p>
+				<dl
+					class="mt-4 grid grid-cols-[auto_auto] items-baseline gap-x-3 gap-y-1.5 font-display text-[13px]"
 				>
-					<svg
-						viewBox="0 0 24 24"
-						class="h-4 w-4 shrink-0 transition-transform duration-500 ease-luxury group-hover:-rotate-6"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="1.4"
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						aria-hidden="true"
-					>
-						<path d="M4 10h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9Z" />
-						<path d="M3 7h18v3H3zM12 7v13" />
-						<path d="M12 7S10.5 3 8.5 3a2 2 0 1 0 0 4M12 7s1.5-4 3.5-4a2 2 0 1 1 0 4" />
-					</svg>
-					{item.name}
-				</a>
-			{/each}
-		</div>
+					{#each wedding.gcash.details as detail}
+						<dt
+							class="text-right font-body text-[9px] font-medium tracking-[0.14em] text-ink/55 uppercase"
+						>
+							{detail.label}
+						</dt>
+						<dd class="text-left text-ink/80 whitespace-nowrap">{detail.value}</dd>
+					{/each}
+				</dl>
+				<p class="mt-3 font-display text-sm text-ink/60">{wedding.gcash.hint}</p>
+			</figcaption>
+		</figure>
 	</div>
 </section>
