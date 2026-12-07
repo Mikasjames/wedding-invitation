@@ -86,14 +86,18 @@ export const wedding = {
 		{
 			name: 'The Ceremony',
 			time: '4:00 PM',
-			venue: 'Kingdom Hall of Jehovah\'s Witnesses, Tanza, Cavite, Philippines',
-			description: 'Vows, music, and the moment itself.'
+			venue: "Kingdom Hall of Jehovah's Witnesses",
+			address: '9VW5+8CM, Sto. Domingo St, Tanza, Cavite',
+			description: 'Vows, music, and the moment itself.',
+			map: { lat: 14.395899531984513, lng: 120.85863703023404 }
 		},
 		{
-			name: 'Reception & After-Party',
+			name: 'Reception',
 			time: '6:00 PM',
-			venue: 'Cedes Events\' Place & Catering Services, Tanza, Cavite',
-			description: 'Dinner, speeches, dancing, and karaoke.'
+			venue: "Cedes Events' Place & Catering Services",
+			address: '231 Sto. Domingo St, Tanza, 4108 Cavite',
+			description: 'Dinner, speeches, and celebration.',
+			map: { lat: 14.395656409564257, lng: 120.85892077944396 }
 		}
 	],
 
@@ -159,7 +163,7 @@ dressCode: {
 				'{names} are getting married and would love for you to join us via Zoom.',
 			deadline: 'Kindly reply by {deadline}.',
 			access: 'Your invitation: {link}',
-			code: 'Your code: {code} — space for {seats} to join online.',
+			code: 'Your code: {code}',
 			zoomNote: 'Zoom meeting details will be provided later.'
 		},
 
