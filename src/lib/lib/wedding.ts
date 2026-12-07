@@ -160,8 +160,14 @@ dressCode: {
 		endpoint: 'https://formspree.io/f/YOUR-FORM-ID'
 	},
 
-	registry: [
-		{ name: 'Placeholder Registry One', url: 'https://example.com/registry-1' },
-		{ name: 'Placeholder Registry Two', url: 'https://example.com/registry-2' }
-	]
+	/**
+	 * The GCash QR is an image rather than a link, so a guest can send a gift
+	 * without typing an account number. `static/images/gcash-qr.png` is rebuilt
+	 * from the screenshot in `artwork/`; see `artwork/README.md` to replace it.
+	 */
+	gcash: {
+		qr: '/images/gcash-qr.png',
+		label: 'GCash · InstaPay',
+		hint: 'Scan with the GCash app to send a gift.'
+	}
 } as const;
