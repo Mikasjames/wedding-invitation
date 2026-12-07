@@ -227,42 +227,6 @@
 				{/if}
 			</label>
 
-			<label class="flex flex-col gap-2">
-				<span class="form-label">Seats reserved</span>
-				<input
-					type="number"
-					inputmode="numeric"
-					min="1"
-					step="1"
-					bind:value={seats}
-					placeholder="2"
-					class={FIELD}
-					aria-invalid={problems.seats ? 'true' : undefined}
-				/>
-				{#if problems.seats}
-					<span class="font-body text-[11px] text-oxblood">{problems.seats}</span>
-				{/if}
-			</label>
-
-			<fieldset class="flex flex-col gap-2">
-				<legend class="form-label form-legend">Side</legend>
-				<div class="grid grid-cols-3 gap-2">
-					{#each SIDES as option (option.value)}
-						<button
-							type="button"
-							onclick={() => (side = option.value)}
-							aria-pressed={side === option.value}
-							class="rounded-full border px-3 py-3 font-body text-[11px] transition
-								{side === option.value
-								? 'border-plum bg-plum text-champagne'
-								: 'border-gold/30 text-ink/60 hover:opacity-80'}"
-						>
-							{option.label}
-						</button>
-					{/each}
-				</div>
-			</fieldset>
-
 			<fieldset class="flex flex-col gap-2">
 				<legend class="form-label form-legend">Attendance</legend>
 				<div class="grid grid-cols-2 gap-2">
@@ -283,6 +247,44 @@
 				<span class="font-body text-[11px] text-ink/50">
 					Zoom-only guests get the Zoom link/details instead of venue details.
 				</span>
+			</fieldset>
+
+			<label class="flex flex-col gap-2">
+				<span class="form-label">{attendanceMode === 'zoom' ? 'Max people joining online' : 'Seats reserved'}</span>
+				<input
+					type="number"
+					inputmode="numeric"
+					min="1"
+					step="1"
+					bind:value={seats}
+					placeholder="2"
+					class={FIELD}
+					aria-invalid={problems.seats ? 'true' : undefined}
+				/>
+				{#if problems.seats}
+					<span class="font-body text-[11px] text-oxblood">{problems.seats}</span>
+				{:else if attendanceMode === 'zoom'}
+					<span class="font-body text-[11px] text-ink/50">Used as the max number who can join via Zoom.</span>
+				{/if}
+			</label>
+
+			<fieldset class="flex flex-col gap-2">
+				<legend class="form-label form-legend">Side</legend>
+				<div class="grid grid-cols-3 gap-2">
+					{#each SIDES as option (option.value)}
+						<button
+							type="button"
+							onclick={() => (side = option.value)}
+							aria-pressed={side === option.value}
+							class="rounded-full border px-3 py-3 font-body text-[11px] transition
+								{side === option.value
+								? 'border-plum bg-plum text-champagne'
+								: 'border-gold/30 text-ink/60 hover:opacity-80'}"
+						>
+							{option.label}
+						</button>
+					{/each}
+				</div>
 			</fieldset>
 
 			<label class="flex flex-col gap-2">
