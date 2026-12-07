@@ -11,7 +11,13 @@
 
 	let { flow }: Props = $props();
 
-	const isZoom = $derived(flow?.household?.attendanceMode === 'zoom');
+	const mode = $derived.by(() => {
+		if (flow?.household) return flow.household.attendanceMode;
+		if (flow?.phase === 'loading') return 'loading';
+		return 'zoom';
+	});
+	const isZoom = $derived(mode === 'zoom');
+	const isResolving = $derived(mode === 'loading');
 
 	function mapUrl(map: { lat: number; lng: number }): string {
 		return `https://www.google.com/maps/search/?api=1&query=${map.lat},${map.lng}`;
@@ -24,12 +30,16 @@
 	<div class="relative z-10 mx-auto flex max-w-3xl flex-col items-center text-center">
 		<div class="flex flex-col items-center" use:scrollReveal>
 			<p class="font-body text-[10px] font-medium tracking-[0.34em] text-gold-deep uppercase">
-				{isZoom ? 'Join Online' : 'The Day'}
+				{isResolving ? 'The Day' : isZoom ? 'Join Online' : 'The Day'}
 			</p>
 			<MonogramMedallion class="my-6 h-20 w-20 text-lg" />
 		</div>
 
-		{#if isZoom}
+		{#if isResolving}
+			<div class="mt-2 w-full max-w-xl" use:scrollReveal={{ delay: 80, variant: 'up' }}>
+				<p class="font-display text-lg text-ink/50">Loading your invitation details…</p>
+			</div>
+		{:else if isZoom}
 			<div class="mt-2 w-full max-w-xl" use:scrollReveal={{ delay: 80, variant: 'up' }}>
 				<h3 class="font-display text-2xl text-ink">{wedding.zoom.title}</h3>
 				<p class="mt-3 font-display text-lg text-ink/70">{wedding.zoom.description}</p>
