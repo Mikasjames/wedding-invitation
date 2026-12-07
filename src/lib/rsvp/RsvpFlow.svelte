@@ -293,11 +293,14 @@
 
 			{#if rsvp.canAttend}
 				<label class="flex w-full flex-col gap-2 text-left">
-					<span class="form-label">A note for us (optional)</span>
+					<span class="form-label">Message for us (optional)</span>
+					<span class="font-body text-[11px] leading-relaxed text-ink/50">
+						We’d love to read this during the celebration.
+					</span>
 					<textarea
 						rows="3"
 						bind:value={rsvp.message}
-						placeholder="Congratulations"
+						placeholder="Write a short message we can read during the celebration…"
 						class="w-full rounded-2xl border border-gold/30 bg-ivory px-5 py-3 font-body text-sm text-ink placeholder:text-ink/40"
 					></textarea>
 				</label>

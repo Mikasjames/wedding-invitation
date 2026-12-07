@@ -107,8 +107,8 @@ export const wedding = {
 		note: 'Zoom meeting details will be provided later.'
 	},
 dressCode: {
-		title: 'Barong Tagalog / Filipiniana',
-		description: 'Formal barong or Filipiniana in any of the shades below.',
+		title: 'Formal Attire',
+		description: 'Formal dress in any of the shades below.',
 
 		/** The colours guests are invited to wear, in the order they are shown. */
 		palette: [
