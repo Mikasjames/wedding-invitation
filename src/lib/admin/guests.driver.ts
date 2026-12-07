@@ -1,5 +1,5 @@
 import type { AdminRow } from './row';
-import type { Side } from '../rsvp/types.ts';
+import type { AttendanceMode, Side } from '../rsvp/types.ts';
 
 /**
  * A household the couple is adding from the dashboard.
@@ -12,6 +12,7 @@ import type { Side } from '../rsvp/types.ts';
 export interface NewHousehold {
 	householdName: string;
 	side: Side;
+	attendanceMode: AttendanceMode;
 	seatsAllocated: number;
 	contactEmail: string | null;
 	notes: string;
@@ -32,6 +33,7 @@ export interface NewHousehold {
 export interface CreatedHousehold {
 	code: string;
 	householdName: string;
+	attendanceMode: AttendanceMode;
 	seatsAllocated: number;
 
 	/**
@@ -73,6 +75,7 @@ export interface CreatedHousehold {
 export interface HouseholdEdit {
 	householdName: string;
 	side: Side;
+	attendanceMode: AttendanceMode;
 	seatsAllocated: number;
 	contactEmail: string | null;
 	notes: string;
@@ -251,7 +254,7 @@ export function describeGuestError(error: unknown): string {
 		return (
 			'The rules let this account read the guest list but not change it. Check that the ' +
 			'admin arm of the deployed `allow update` is gated on onlyAdminFieldsChanged() ' +
-			'allowing householdName, side, seatsAllocated, contactEmail, notes, active, ' +
+			'allowing householdName, side, attendanceMode, seatsAllocated, contactEmail, notes, active, ' +
 			'customMessage and updatedAt.'
 		);
 	}

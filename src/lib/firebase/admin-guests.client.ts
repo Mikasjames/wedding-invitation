@@ -104,6 +104,7 @@ export async function getGuestListBackend(): Promise<GuestListBackend | null> {
 				return {
 					code,
 					householdName: household.householdName,
+					attendanceMode: household.attendanceMode,
 					seatsAllocated: household.seatsAllocated,
 					customMessage: household.customMessage ?? ''
 				};
@@ -127,12 +128,13 @@ export async function getGuestListBackend(): Promise<GuestListBackend | null> {
 				// `setDoc` without a merge replaces the whole document — it would erase
 				// the guest's answer along with every field this call site happened to
 				// know. Naming the fields is the whole safety property: the list is
-				// exactly `HouseholdEdit`'s six keys, none of `ResponseFields` is
-				// reachable from it, and `partySize` is not among them, so this call
-				// cannot move the number the seat guard in the rules checks.
+				// exactly `HouseholdEdit`'s keys, none of `ResponseFields` is reachable
+				// from it, and `partySize` is not among them, so this call cannot move
+				// the number the seat guard in the rules checks.
 				await firestore.updateDoc(firestore.doc(db, 'rsvps', code), {
 					householdName: edit.householdName,
 					side: edit.side,
+					attendanceMode: edit.attendanceMode,
 					seatsAllocated: edit.seatsAllocated,
 					contactEmail: edit.contactEmail,
 					notes: edit.notes,

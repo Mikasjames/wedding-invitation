@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { browser } from '$app/environment';
+	import { page } from '$app/state';
 	import Reveal from './Reveal.svelte';
 	import Hero from '$lib/sections/Hero.svelte';
 	import Events from '$lib/sections/Events.svelte';
@@ -7,12 +9,24 @@
 	import Registry from '$lib/sections/Registry.svelte';
 	import Footer from './Footer.svelte';
 	import { wedding } from '$lib/lib/wedding';
+	import { getBackend } from '$lib/rsvp/firebase.client';
+	import { RsvpFlow } from '$lib/rsvp/rsvp.svelte';
 
 	interface Props {
 		kind?: 'curtain' | 'envelope';
 	}
 
 	let { kind = 'envelope' }: Props = $props();
+
+	const flow = new RsvpFlow({ getBackend, storage: browser ? localStorage : null });
+
+	// A guest who taps their personal link should land on their household. Read
+	// from `page.url` rather than a `load` function: `load` runs at prerender
+	// time, so a query string would be baked into the static HTML.
+	$effect(() => {
+		const code = page.url.searchParams.get('code');
+		if (code) flow.lookup(code);
+	});
 </script>
 
 <svelte:head>
@@ -32,9 +46,9 @@
 
 <Reveal {kind} monogram={wedding.monogram} hint="">
 	<Hero />
-	<Events />
+	<Events {flow} />
 	<Attire />
-	<Rsvp />
+	<Rsvp {flow} />
 	<Registry />
 	<Footer />
 </Reveal>

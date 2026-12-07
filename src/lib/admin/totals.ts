@@ -53,6 +53,9 @@ export interface Totals extends SideTotals {
 	overcommitted: number;
 
 	bySide: Record<Side, SideTotals>;
+
+	/** Zoom-only households, tracked separately and excluded from venue totals/capacity. */
+	zoom: SideTotals;
 }
 
 function blank(): SideTotals {
@@ -92,10 +95,14 @@ function accumulate(totals: SideTotals, row: AdminRow): void {
  * Imported by nothing from Firestore, so the arithmetic can be tested without a
  * project, a network, or an emulator — which is why the numbers the couple will
  * actually act on are the numbers that get tested hardest.
+ *
+ * Venue totals exclude zoom-only households; zoom households are tracked
+ * separately so venue capacity planning is not inflated.
  */
 export function totals(rows: AdminRow[]): Totals {
 	const overall = blank();
 	const bySide: Record<Side, SideTotals> = { bride: blank(), groom: blank(), both: blank() };
+	const zoom = blank();
 
 	let archived = 0;
 	let overcommitted = 0;
@@ -106,13 +113,18 @@ export function totals(rows: AdminRow[]): Totals {
 			continue;
 		}
 
+		if (row.attendanceMode === 'zoom') {
+			accumulate(zoom, row);
+			continue;
+		}
+
 		accumulate(overall, row);
 		accumulate(bySide[row.side], row);
 
 		if (row.overcommitted) overcommitted += 1;
 	}
 
-	return { ...overall, archived, overcommitted, bySide };
+	return { ...overall, archived, overcommitted, bySide, zoom };
 }
 
 /**
@@ -146,7 +158,7 @@ export function outstanding(rows: AdminRow[]): { households: number; seats: numb
 	let seats = 0;
 
 	for (const row of rows) {
-		if (!row.active || row.status !== 'pending') continue;
+		if (!row.active || row.status !== 'pending' || row.attendanceMode === 'zoom') continue;
 
 		households += 1;
 		seats += row.seatsAllocated;

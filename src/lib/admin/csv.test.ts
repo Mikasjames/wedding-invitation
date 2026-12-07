@@ -31,10 +31,11 @@ describe('toCsv', () => {
 	it('leads with what a caterer reads', () => {
 		const header = toCsv([row()]).split('\n')[0].slice(1, -1).split('","');
 
-		expect(header.slice(0, 7)).toEqual([
+		expect(header.slice(0, 8)).toEqual([
 			'code',
 			'household',
 			'side',
+			'attendance',
 			'active',
 			'seats',
 			'status',

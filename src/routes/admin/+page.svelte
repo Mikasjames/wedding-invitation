@@ -189,6 +189,7 @@
 		awaiting: 'Awaiting',
 		attending: 'Attending',
 		declined: 'Declined',
+		zoom: 'Zoom',
 		archived: 'Archived',
 		over: 'Over'
 	};
@@ -330,6 +331,12 @@
 					<AdminStat label="Declined seats" value={t.declinedSeats} />
 					<AdminStat label="Seats unfilled" value={t.unfilledSeats} />
 				</dl>
+
+				<p class="mt-4 font-body text-[11px] text-ink/50">
+					Venue totals only. Zoom: <span class="text-ink/70">{t.zoom.households}</span>
+					{t.zoom.households === 1 ? 'household' : 'households'}
+					(<span class="text-ink/70">{t.zoom.confirmed}</span> confirmed of {t.zoom.invited} invited).
+				</p>
 
 				<!--
 					Not a seventh stat. The six figures above are counts of seats in

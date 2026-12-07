@@ -26,12 +26,11 @@
 	let copied = $state(false);
 	let copiedError = $state(false);
 
-	// A guest who taps their personal link should land on their household, not on
-	// a code box. Read from `page.url` rather than a `load` function: `load` runs
-	// at prerender time, so a query string would be baked into the static HTML.
+	// Auto-lookup is owned by InvitationPage when it provides the flow. Keep a
+	// fallback for standalone usage (e.g. tests) when no flow is passed in.
 	$effect(() => {
+		if (flow) return;
 		const code = page.url.searchParams.get('code');
-
 		if (code) rsvp.lookup(code);
 	});
 
@@ -74,6 +73,8 @@
 
 	/** The form has to stay on screen while the save is in flight. */
 	const onForm = $derived(rsvp.phase === 'found' || rsvp.phase === 'submitting');
+
+	const isZoom = $derived(rsvp.household?.attendanceMode === 'zoom');
 </script>
 
 <div
@@ -109,10 +110,26 @@
 		</h2>
 		<p class="mt-3 font-display text-lg text-ink/70">
 			{rsvp.household.householdName} ·
-			{rsvp.household.status === 'attending'
-				? `${seatLabel(confirmedSeats(rsvp.household))} confirmed`
-				: 'not able to attend'}
+			{#if rsvp.household.status === 'attending'}
+				{isZoom
+					? `Joining via Zoom · ${confirmedSeats(rsvp.household)} ${confirmedSeats(rsvp.household) === 1 ? 'person' : 'people'} confirmed`
+					: `${seatLabel(confirmedSeats(rsvp.household))} confirmed`}
+			{:else}
+				not able to attend
+			{/if}
 		</p>
+
+		{#if isZoom && rsvp.household.status === 'attending'}
+			<p class="mt-4 font-body text-[11px] leading-relaxed text-ink/60">
+				{wedding.zoom.note}
+			</p>
+		{/if}
+
+		{#if !isZoom && rsvp.household.status === 'declined'}
+			<p class="mt-4 rounded-2xl border border-gold/20 bg-ivory/70 px-5 py-4 font-body text-[11px] leading-relaxed text-ink/70">
+				Can’t make it in person? You can still join us via Zoom. {wedding.zoom.note}
+			</p>
+		{/if}
 
 		<p class="mt-6 font-body text-[11px] leading-relaxed text-ink/50">
 			Your reference is
@@ -149,11 +166,20 @@
 		</h2>
 		<p class="mt-3 font-display text-lg text-ink/70">
 			{#if rsvp.canAttend}
-				We have reserved {seatLabel(rsvp.seatsAllocated)} in your honour.
+				{#if isZoom}
+					You’re invited to join us via Zoom.
+				{:else}
+					We have reserved {seatLabel(rsvp.seatsAllocated)} in your honour.
+				{/if}
 			{:else}
 				We are not able to seat your party, but please let us know you received this.
 			{/if}
 		</p>
+		{#if isZoom && rsvp.canAttend}
+			<p class="mt-2 font-body text-[11px] leading-relaxed text-ink/50">
+				{wedding.zoom.note}
+			</p>
+		{/if}
 
 		{#if rsvp.error}
 			<p
@@ -203,13 +229,15 @@
 
 			{#if rsvp.intent === 'attending' && rsvp.canAttend}
 				<fieldset class="flex w-full flex-col gap-3">
-					<legend class="form-label form-legend">How many of you are coming?</legend>
+					<legend class="form-label form-legend">
+						{isZoom ? 'How many will be joining?' : 'How many of you are coming?'}
+					</legend>
 					<div class="flex items-center justify-center gap-6">
 						<button
 							type="button"
 							onclick={() => rsvp.setPartySize(rsvp.partySize - 1)}
 							disabled={rsvp.partySize <= 1}
-							aria-label="One fewer seat"
+							aria-label={isZoom ? 'One fewer person' : 'One fewer seat'}
 							class="h-11 w-11 rounded-full border border-gold/30 text-lg text-ink/70 transition hover:opacity-80 disabled:opacity-30"
 						>
 							&minus;
@@ -221,14 +249,18 @@
 							type="button"
 							onclick={() => rsvp.setPartySize(rsvp.partySize + 1)}
 							disabled={rsvp.partySize >= rsvp.seatsAllocated}
-							aria-label="One more seat"
+							aria-label={isZoom ? 'One more person' : 'One more seat'}
 							class="h-11 w-11 rounded-full border border-gold/30 text-lg text-ink/70 transition hover:opacity-80 disabled:opacity-30"
 						>
 							+
 						</button>
 					</div>
 					<p class="font-body text-[11px] text-ink/50">
-						of {seatLabel(rsvp.seatsAllocated)} reserved for you
+						{#if isZoom}
+							of {rsvp.seatsAllocated} {rsvp.seatsAllocated === 1 ? 'person' : 'people'} invited to join
+						{:else}
+							of {seatLabel(rsvp.seatsAllocated)} reserved for you
+						{/if}
 					</p>
 					{#if rsvp.partySize < rsvp.seatsAllocated}
 						<button
@@ -261,11 +293,14 @@
 
 			{#if rsvp.canAttend}
 				<label class="flex w-full flex-col gap-2 text-left">
-					<span class="form-label">A note for us (optional)</span>
+					<span class="form-label">Message for us (optional)</span>
+					<span class="font-body text-[11px] leading-relaxed text-ink/50">
+						We’d love to read this during the celebration.
+					</span>
 					<textarea
 						rows="3"
 						bind:value={rsvp.message}
-						placeholder="Congratulations, or a note about the seating"
+						placeholder="Write a short message we can read during the celebration…"
 						class="w-full rounded-2xl border border-gold/30 bg-ivory px-5 py-3 font-body text-sm text-ink placeholder:text-ink/40"
 					></textarea>
 				</label>

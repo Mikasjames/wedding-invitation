@@ -1,4 +1,4 @@
-import type { RsvpStatus, Side } from '../rsvp/types';
+import type { AttendanceMode, RsvpStatus, Side } from '../rsvp/types';
 
 /**
  * The dashboard's view of a household.
@@ -12,6 +12,7 @@ export interface AdminRow {
 	code: string;
 	householdName: string;
 	side: Side;
+	attendanceMode: AttendanceMode;
 	seatsAllocated: number;
 
 	/** An archived household keeps resolving so a printed code still means something. */
@@ -110,6 +111,7 @@ export function readAdminRow(code: string, data: Record<string, unknown> | undef
 		code,
 		householdName: toStr(data.householdName),
 		side,
+		attendanceMode: data.attendanceMode === 'zoom' ? 'zoom' : 'in-person',
 		seatsAllocated,
 		active: data.active === true,
 		contactEmail: typeof data.contactEmail === 'string' && data.contactEmail ? data.contactEmail : null,

@@ -20,6 +20,16 @@ import type { Timestamp } from 'firebase/firestore';
  */
 export type Side = 'bride' | 'groom' | 'both';
 
+/**
+ * How a household is invited to attend.
+ *
+ * Owner-controlled: the couple decides whether a household is invited to the
+ * venue or to join via Zoom. A guest never writes it, so it must not appear in
+ * `RESPONSE_FIELDS`. Defaults to in-person for households created before this
+ * field existed.
+ */
+export type AttendanceMode = 'in-person' | 'zoom';
+
 export interface SeededFields {
 	schemaVersion: number;
 
@@ -28,6 +38,14 @@ export interface SeededFields {
 
 	/** Which side of the wedding this household belongs to. */
 	side: Side;
+
+	/**
+	 * How this household is invited to attend.
+	 *
+	 * In-person households receive venue details; zoom-only households receive
+	 * Zoom joining details. Owner-owned like `side`/`seatsAllocated`.
+	 */
+	attendanceMode: AttendanceMode;
 
 	/**
 	 * The couple's allotment. A guest may never change it — that is the whole
@@ -130,6 +148,7 @@ export function readRsvp(data: Record<string, unknown> | undefined): Rsvp | null
 		schemaVersion: Number(data.schemaVersion) || 1,
 		householdName: String(data.householdName ?? ''),
 		side: data.side === 'bride' || data.side === 'groom' ? data.side : 'both',
+		attendanceMode: data.attendanceMode === 'zoom' ? 'zoom' : 'in-person',
 		seatsAllocated,
 		active: true,
 		contactEmail: typeof data.contactEmail === 'string' ? data.contactEmail : null,

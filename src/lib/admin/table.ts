@@ -13,6 +13,7 @@ export type Filter =
 	| 'awaiting'
 	| 'attending'
 	| 'declined'
+	| 'zoom'
 	| 'archived'
 	| 'over';
 
@@ -34,6 +35,7 @@ export const FILTERS: readonly Filter[] = [
 	'awaiting',
 	'attending',
 	'declined',
+	'zoom',
 	'archived',
 	'over'
 ];
@@ -103,16 +105,19 @@ export function matchesFilter(row: AdminRow, filter: Filter): boolean {
 
 	if (!row.active) return false;
 
+	if (filter === 'zoom') return row.attendanceMode === 'zoom';
+
 	return filter === 'over' ? row.overcommitted : row.status === STATUS[filter];
 }
 
 /** How many households sit in each bucket. */
 export function countsFor(rows: AdminRow[], query: string): Record<Filter, number> {
-	const counts = {
+	const counts: Record<Filter, number> = {
 		all: 0,
 		awaiting: 0,
 		attending: 0,
 		declined: 0,
+		zoom: 0,
 		archived: 0,
 		over: 0
 	};

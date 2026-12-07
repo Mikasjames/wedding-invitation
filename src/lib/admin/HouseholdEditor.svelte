@@ -3,7 +3,7 @@
 	import type { GuestList } from './guests.svelte';
 	import { type HouseholdEditProblems, validateHouseholdEdit } from './household-form';
 	import type { AdminRow } from './row';
-	import type { Side } from '$lib/rsvp/types';
+	import type { AttendanceMode, Side } from '$lib/rsvp/types';
 
 	interface Props {
 		household: AdminRow;
@@ -20,6 +20,11 @@
 		{ value: 'both', label: 'Both' }
 	];
 
+	const ATTENDANCE: Array<{ value: AttendanceMode; label: string }> = [
+		{ value: 'in-person', label: 'In person' },
+		{ value: 'zoom', label: 'Zoom' }
+	];
+
 	/**
 	 * Seeded from the row rather than refetched.
 	 *
@@ -31,6 +36,7 @@
 	let name = $state(untrack(() => household.householdName));
 	let seats = $state<number | null>(untrack(() => household.seatsAllocated));
 	let side = $state<Side>(untrack(() => household.side));
+	let attendanceMode = $state<AttendanceMode>(untrack(() => household.attendanceMode));
 	let email = $state(untrack(() => household.contactEmail ?? ''));
 	let notes = $state(untrack(() => household.notes));
 	let active = $state(untrack(() => household.active));
@@ -61,6 +67,7 @@
 		name.trim() !== household.householdName ||
 			seats !== household.seatsAllocated ||
 			side !== household.side ||
+			attendanceMode !== household.attendanceMode ||
 			(email.trim() || null) !== household.contactEmail ||
 			notes.trim() !== household.notes ||
 			active !== household.active
@@ -68,7 +75,15 @@
 
 	async function save() {
 		const result = validateHouseholdEdit(
-			{ householdName: name, seatsAllocated: seats, side, contactEmail: email, notes, active },
+			{
+				householdName: name,
+				seatsAllocated: seats,
+				side,
+				attendanceMode,
+				contactEmail: email,
+				notes,
+				active
+			},
 			confirmed
 		);
 
@@ -136,8 +151,30 @@
 		{/if}
 	</label>
 
+	<fieldset class="flex flex-col gap-2">
+		<legend class="form-label form-legend">Attendance</legend>
+		<div class="grid grid-cols-2 gap-2">
+			{#each ATTENDANCE as option (option.value)}
+				<button
+					type="button"
+					onclick={() => (attendanceMode = option.value)}
+					aria-pressed={attendanceMode === option.value}
+					class="rounded-full border px-3 py-3 font-body text-[11px] transition
+						{attendanceMode === option.value
+							? 'border-plum bg-plum text-champagne'
+							: 'border-gold/30 text-ink/60 hover:opacity-80'}"
+				>
+					{option.label}
+				</button>
+			{/each}
+		</div>
+		<span class="font-body text-[11px] text-ink/50">
+			Zoom-only guests see Zoom details instead of venue details.
+		</span>
+	</fieldset>
+
 	<label class="flex flex-col gap-2">
-		<span class="form-label">Seats reserved</span>
+		<span class="form-label">{attendanceMode === 'zoom' ? 'Max people joining online' : 'Seats reserved'}</span>
 		<input
 			type="number"
 			inputmode="numeric"
@@ -161,6 +198,8 @@
 				allocation cannot go below that. Raise it to {confirmed} or more, or ask them
 				to change their answer.
 			</span>
+		{:else if attendanceMode === 'zoom'}
+			<span class="font-body text-[11px] text-ink/50">Used as the max number who can join via Zoom.</span>
 		{/if}
 	</label>
 

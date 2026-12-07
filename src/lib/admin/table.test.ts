@@ -133,6 +133,7 @@ describe('countsFor', () => {
 			awaiting: 0,
 			attending: 2,
 			declined: 1,
+			zoom: 0,
 			archived: 1,
 			over: 1
 		});
@@ -147,6 +148,7 @@ describe('countsFor', () => {
 			awaiting: 0,
 			attending: 0,
 			declined: 1,
+			zoom: 0,
 			archived: 0,
 			over: 0
 		});
