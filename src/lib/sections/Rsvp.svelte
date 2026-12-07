@@ -4,6 +4,15 @@
 	import SectionEdge from '$lib/components/SectionEdge.svelte';
 	import RsvpFlow from '$lib/rsvp/RsvpFlow.svelte';
 	import { wedding } from '$lib/lib/wedding';
+	import type { RsvpFlow as RsvpFlowState } from '$lib/rsvp/rsvp.svelte';
+
+	interface Props {
+		flow?: RsvpFlowState;
+	}
+
+	let { flow }: Props = $props();
+
+	const isZoom = $derived(flow?.household?.attendanceMode === 'zoom');
 </script>
 
 <section class="relative overflow-hidden bg-champagne/30 px-6 py-24" use:scrollReveal>
@@ -27,10 +36,15 @@
 		</p>
 		<Ornament class="my-6" reveal />
 		<p class="font-display text-lg text-ink/70">
-			Please let us know by {wedding.rsvp.deadline}. If your invitation included a link,
-			open it and your seats will already be waiting for you.
+			{#if isZoom}
+				Please let us know by {wedding.rsvp.deadline}. Zoom meeting details will be
+				provided later.
+			{:else}
+				Please let us know by {wedding.rsvp.deadline}. If your invitation included a link,
+				open it and your seats will already be waiting for you.
+			{/if}
 		</p>
 
-		<RsvpFlow class="mt-10" />
+		<RsvpFlow class="mt-10" {flow} />
 	</div>
 </section>
