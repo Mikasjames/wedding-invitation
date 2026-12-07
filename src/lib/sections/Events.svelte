@@ -86,7 +86,9 @@
 										{event.address}
 									</p>
 								{/if}
-								<p class="mt-3 font-display text-lg text-ink/70">{event.description}</p>
+								{#if event.description}
+									<p class="mt-3 font-display text-lg text-ink/70">{event.description}</p>
+								{/if}
 								{#if 'map' in event && event.map}
 									<a
 										href={mapUrl(event.map)}

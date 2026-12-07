@@ -85,10 +85,10 @@ export const wedding = {
 	events: [
 		{
 			name: 'The Ceremony',
-			time: '4:00 PM',
+			time: '3:00 PM',
 			venue: "Kingdom Hall of Jehovah's Witnesses",
 			address: '9VW5+8CM, Sto. Domingo St, Tanza, Cavite',
-			description: 'Vows, music, and the moment itself.',
+			description: '',
 			map: { lat: 14.395899531984513, lng: 120.85863703023404 }
 		},
 		{
@@ -96,7 +96,7 @@ export const wedding = {
 			time: '6:00 PM',
 			venue: "Cedes Events' Place & Catering Services",
 			address: '231 Sto. Domingo St, Tanza, 4108 Cavite',
-			description: 'Dinner, speeches, and celebration.',
+			description: '',
 			map: { lat: 14.395656409564257, lng: 120.85892077944396 }
 		}
 	],
