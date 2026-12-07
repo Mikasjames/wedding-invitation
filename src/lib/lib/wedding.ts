@@ -164,10 +164,19 @@ dressCode: {
 	 * The GCash QR is an image rather than a link, so a guest can send a gift
 	 * without typing an account number. `static/images/gcash-qr.png` is rebuilt
 	 * from the screenshot in `artwork/`; see `artwork/README.md` to replace it.
+	 *
+	 * `details` mirrors the masked strings GCash prints under the QR, so a guest
+	 * can check the recipient against what the app shows after scanning. This is
+	 * display copy, not read from the payload: keep it in sync with
+	 * `artwork/gcash-qr-source.jpg` by hand.
 	 */
 	gcash: {
 		qr: '/images/gcash-qr.png',
 		label: 'GCash · InstaPay',
+		details: [
+			{ label: 'Account name', value: 'MI***L J** A.' },
+			{ label: 'Mobile No.', value: '0912 661 ••••' }
+		],
 		hint: 'Scan with the GCash app to send a gift.'
 	}
 } as const;

@@ -41,7 +41,19 @@
 				<p class="font-body text-[10px] font-medium tracking-[0.34em] text-gold-deep uppercase">
 					{wedding.gcash.label}
 				</p>
-				<p class="mt-2 font-display text-sm text-ink/60">{wedding.gcash.hint}</p>
+				<dl
+					class="mt-4 grid grid-cols-[auto_auto] items-baseline gap-x-3 gap-y-1.5 font-display text-[13px]"
+				>
+					{#each wedding.gcash.details as detail}
+						<dt
+							class="text-right font-body text-[9px] font-medium tracking-[0.14em] text-ink/55 uppercase"
+						>
+							{detail.label}
+						</dt>
+						<dd class="text-left text-ink/80 whitespace-nowrap">{detail.value}</dd>
+					{/each}
+				</dl>
+				<p class="mt-3 font-display text-sm text-ink/60">{wedding.gcash.hint}</p>
 			</figcaption>
 		</figure>
 	</div>
