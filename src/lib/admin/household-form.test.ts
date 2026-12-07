@@ -12,6 +12,7 @@ const GOOD: HouseholdForm = {
 	customMessage: '',
 	seats: 4,
 	side: 'bride',
+	attendanceMode: 'in-person',
 	email: '',
 	notes: '',
 	code: ''
@@ -29,6 +30,7 @@ describe('validateHousehold', () => {
 		expect(result.ok && result.household).toEqual({
 			householdName: 'Dela Cruz Family',
 			side: 'bride',
+			attendanceMode: 'in-person',
 			seatsAllocated: 4,
 			contactEmail: null,
 			notes: '',
@@ -155,6 +157,7 @@ const EDIT: HouseholdEditForm = {
 	householdName: 'Dela Cruz Family',
 	seatsAllocated: 4,
 	side: 'bride',
+	attendanceMode: 'in-person',
 	contactEmail: '',
 	notes: '',
 	active: true
@@ -172,6 +175,7 @@ describe('validateHouseholdEdit', () => {
 			householdName: 'Dela Cruz Family',
 			seatsAllocated: 4,
 			side: 'bride',
+			attendanceMode: 'in-person',
 			contactEmail: null,
 			notes: '',
 			active: true

@@ -20,6 +20,10 @@
 	element: a household that is neither archived nor over-committed should leave
 	no trace, rather than an empty `<span>` the layout has to account for.
 -->
+{#if household.attendanceMode === 'zoom'}
+	<span class="ml-2 rounded-full border border-gold/40 px-2 py-0.5 text-[9px] tracking-[0.18em] text-gold-deep uppercase">Zoom</span>
+{/if}
+
 {#if household.overcommitted}
 	<span
 		class="ml-2 rounded-full border border-oxblood/40 px-2 py-0.5 text-[9px] tracking-[0.18em] text-oxblood uppercase"

@@ -27,7 +27,8 @@
 			household: household.householdName,
 			seats: household.seatsAllocated,
 			code: household.code,
-			site
+			site,
+			attendanceMode: household.attendanceMode
 		})
 	);
 
@@ -74,6 +75,7 @@
 			seats: household.seatsAllocated,
 			code: household.code,
 			site,
+			attendanceMode: household.attendanceMode,
 			custom: draft
 		})
 	);
@@ -108,7 +110,8 @@
 			household: household.householdName,
 			seats: household.seatsAllocated,
 			code: household.code,
-			site
+			site,
+			attendanceMode: household.attendanceMode
 		})
 	);
 

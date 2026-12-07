@@ -8,6 +8,7 @@ function row(overrides: Partial<AdminRow> = {}): AdminRow {
 		code: 'W8K9JPTR4M',
 		householdName: 'Dela Cruz Family',
 		side: 'both',
+		attendanceMode: 'in-person',
 		seatsAllocated: 2,
 		active: true,
 		contactEmail: null,

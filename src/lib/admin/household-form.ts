@@ -1,5 +1,5 @@
 import type { HouseholdEdit, NewHousehold } from './guests.driver';
-import type { Side } from '../rsvp/types';
+import type { AttendanceMode, Side } from '../rsvp/types';
 import { isValidEmail, isValidSeatCount } from '../rsvp/guests';
 import { MAX_CUSTOM_MESSAGE } from '../rsvp/message';
 import { normalizeCode } from '../rsvp/codes';
@@ -22,6 +22,7 @@ export interface HouseholdForm {
 	seats: number | null;
 
 	side: Side;
+	attendanceMode: AttendanceMode;
 	email: string;
 	notes: string;
 	customMessage: string;
@@ -91,6 +92,7 @@ export function validateHousehold(form: HouseholdForm): ValidatedHousehold {
 		household: {
 			householdName,
 			side: form.side,
+			attendanceMode: form.attendanceMode === 'zoom' ? 'zoom' : 'in-person',
 			seatsAllocated: seats,
 			contactEmail: email || null,
 			notes: form.notes.trim(),
@@ -140,6 +142,7 @@ export interface HouseholdEditForm {
 	seatsAllocated: number | null;
 
 	side: Side;
+	attendanceMode: AttendanceMode;
 	contactEmail: string;
 	notes: string;
 	active: boolean;
@@ -177,6 +180,7 @@ export function validateHouseholdEdit(form: HouseholdEditForm, partySize: number
 		edit: {
 			householdName,
 			side: form.side,
+			attendanceMode: form.attendanceMode === 'zoom' ? 'zoom' : 'in-person',
 			seatsAllocated: seats,
 			contactEmail: contactEmail || null,
 			notes: form.notes.trim(),

@@ -44,6 +44,7 @@ function backend(options: { rows?: AdminRow[]; throws?: Error } = {}): GuestList
 		create: async (household) => ({
 			code: household.code ?? 'NEW0000001',
 			householdName: household.householdName,
+			attendanceMode: household.attendanceMode,
 			seatsAllocated: household.seatsAllocated,
 			customMessage: household.customMessage ?? ''
 		}),
@@ -338,6 +339,7 @@ describe('GuestList.reload', () => {
 const NEW_HOUSEHOLD = {
 	householdName: 'Reyes - Tiong & Chika',
 	side: 'both' as const,
+	attendanceMode: 'in-person' as const,
 	seatsAllocated: 6,
 	contactEmail: null,
 	notes: ''
@@ -387,6 +389,7 @@ describe('GuestList.create', () => {
 			create: async () => ({
 				code: 'NEW0000001',
 				householdName: 'Reyes',
+				attendanceMode: 'in-person',
 				seatsAllocated: 6
 			}),
 			setMessage: async () => {},
@@ -418,6 +421,7 @@ describe('GuestList.create', () => {
 			create: async () => ({
 				code: 'NEW0000001',
 				householdName: 'Reyes',
+				attendanceMode: 'in-person',
 				seatsAllocated: 6
 			}),
 			setMessage: async () => {},
@@ -464,6 +468,7 @@ describe('GuestList.create', () => {
 		expect(created).toEqual({
 			code: 'NEW0000001',
 			householdName: 'Reyes - Tiong & Chika',
+			attendanceMode: 'in-person',
 			seatsAllocated: 6,
 			customMessage: ''
 		});
@@ -533,7 +538,7 @@ describe('GuestList.create', () => {
 			loadAll: async () => ROWS,
 			create: async () => {
 				if (fail) throw new AdminOfflineError();
-				return { code: 'NEW0000001', householdName: 'A', seatsAllocated: 2 };
+				return { code: 'NEW0000001', householdName: 'A', attendanceMode: 'in-person', seatsAllocated: 2 };
 			},
 			setMessage: async () => {},
 			update: async () => {},
@@ -559,7 +564,7 @@ describe('GuestList.create', () => {
 			loadAll: async () => ROWS,
 			create: async () => {
 				await held;
-				return { code: 'NEW0000001', householdName: 'A', seatsAllocated: 2 };
+				return { code: 'NEW0000001', householdName: 'A', attendanceMode: 'in-person', seatsAllocated: 2 };
 			},
 			setMessage: async () => {},
 			update: async () => {},
@@ -799,6 +804,7 @@ describe('GuestList.refresh', () => {
 			create: async () => ({
 				code: 'NEW0000001',
 				householdName: 'Reyes',
+				attendanceMode: 'in-person',
 				seatsAllocated: 6
 			}),
 			setMessage: async () => {},
@@ -812,6 +818,7 @@ describe('GuestList.refresh', () => {
 		const creating = await counting.create({
 			householdName: 'Reyes',
 			side: 'both',
+			attendanceMode: 'in-person',
 			seatsAllocated: 6,
 			contactEmail: null,
 			notes: ''
@@ -862,6 +869,7 @@ describe('GuestList.refresh', () => {
 const EDIT: HouseholdEdit = {
 	householdName: 'Dela Cruz Family',
 	side: 'bride',
+	attendanceMode: 'in-person',
 	seatsAllocated: 4,
 	contactEmail: 'dc@example.com',
 	notes: 'Seat by the window',

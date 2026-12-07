@@ -3,7 +3,7 @@
 	import type { GuestList } from './guests.svelte';
 	import { type HouseholdProblems, validateHousehold } from './household-form';
 	import { copyText } from './clipboard';
-	import type { Side } from '$lib/rsvp/types';
+	import type { AttendanceMode, Side } from '$lib/rsvp/types';
 	import { invitationLink, invitationMessage } from '$lib/rsvp/message';
 
 	interface Props {
@@ -21,6 +21,11 @@
 		{ value: 'both', label: 'Both' }
 	];
 
+	const ATTENDANCE: Array<{ value: AttendanceMode; label: string }> = [
+		{ value: 'in-person', label: 'In person' },
+		{ value: 'zoom', label: 'Zoom' }
+	];
+
 	let householdName = $state('');
 
 	/**
@@ -31,6 +36,7 @@
 	let seats = $state<number | null>(null);
 
 	let side = $state<Side>('both');
+	let attendanceMode = $state<AttendanceMode>('in-person');
 	let email = $state('');
 	let notes = $state('');
 	let customMessage = $state('');
@@ -52,6 +58,7 @@
 			householdName,
 			seats,
 			side,
+			attendanceMode,
 			email,
 			notes,
 			customMessage,
@@ -79,6 +86,7 @@
 		householdName = '';
 		seats = null;
 		side = 'both';
+		attendanceMode = 'in-person';
 		email = '';
 		notes = '';
 		customMessage = '';
@@ -101,6 +109,7 @@
 				seats: created.seatsAllocated,
 				code: created.code,
 				site: SITE,
+				attendanceMode: created.attendanceMode,
 				// What they were given, not the shared template. The receipt is the
 				// only place this wording appears outside the detail panel, and the
 				// sheet it says to paste into Messenger has to be the one they wrote.
@@ -119,6 +128,7 @@
 					seats: list.lastCreated.seatsAllocated,
 					code: list.lastCreated.code,
 					site: SITE,
+					attendanceMode: list.lastCreated.attendanceMode,
 					// The same value the copy button uses, so what is read on screen
 					// and what lands on the clipboard cannot be two different messages.
 					custom: list.lastCreated.customMessage
@@ -251,6 +261,28 @@
 						</button>
 					{/each}
 				</div>
+			</fieldset>
+
+			<fieldset class="flex flex-col gap-2">
+				<legend class="form-label form-legend">Attendance</legend>
+				<div class="grid grid-cols-2 gap-2">
+					{#each ATTENDANCE as option (option.value)}
+						<button
+							type="button"
+							onclick={() => (attendanceMode = option.value)}
+							aria-pressed={attendanceMode === option.value}
+							class="rounded-full border px-3 py-3 font-body text-[11px] transition
+								{attendanceMode === option.value
+								? 'border-plum bg-plum text-champagne'
+								: 'border-gold/30 text-ink/60 hover:opacity-80'}"
+						>
+							{option.label}
+						</button>
+					{/each}
+				</div>
+				<span class="font-body text-[11px] text-ink/50">
+					Zoom-only guests get the Zoom link/details instead of venue details.
+				</span>
 			</fieldset>
 
 			<label class="flex flex-col gap-2">

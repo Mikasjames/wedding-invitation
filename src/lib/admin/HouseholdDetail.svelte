@@ -73,6 +73,7 @@
 			seats: household.seatsAllocated,
 			code: household.code,
 			site: SITE,
+			attendanceMode: household.attendanceMode,
 			custom: household.customMessage
 		})
 	);
