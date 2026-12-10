@@ -37,9 +37,9 @@ function part(type: Intl.DateTimeFormatPartTypes): string {
 const dateShort = `${part('month')} · ${part('day')} · ${part('year')}`;
 
 export const wedding = {
-	names: 'Michal & Lemuel',
+	names: 'Lemuel & Michal',
 
-	monogram: 'M & L',
+	monogram: 'L & M',
 
 	description:
 		'We are getting married. Join us for an evening of vows, music and karaoke.',
