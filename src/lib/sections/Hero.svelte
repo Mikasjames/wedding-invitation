@@ -121,8 +121,8 @@
 				src="/names.svg"
 				alt=""
 				aria-hidden="true"
-				width={1372}
-				height={1387}
+				width={1665}
+				height={1603}
 				decoding="async"
 				class="block h-auto w-full select-none"
 			/>
