@@ -3,7 +3,7 @@
  *  which resolves to a different instant on every guest's machine. */
 const TIME_ZONE = 'Asia/Manila';
 
-const start = new Date('2027-02-09T16:00:00+08:00');
+const start = new Date('2027-02-09T15:00:00+08:00');
 
 /** Always in Philippine time, whatever the guest's own zone. The ceremony
  *  happens there, not where they happen to be reading. */
@@ -46,7 +46,7 @@ export const wedding = {
 	monogram: 'L & M',
 
 	description:
-		'We are getting married. Join us for an evening of vows, music and karaoke.',
+		'We are getting married on 9 February 2027! Join us as we celebrate our vows, love, and a new beginning. Check your invitation for your event details and to RSVP.',
 
 	/** The two keepsake photos, their label and alt text; see artwork/build-photos.mjs. */
 	photos: {
@@ -56,6 +56,18 @@ export const wedding = {
 	},
 
 	start,
+
+	/**
+	 * The calendar entry runs from `start` until the evening closes. Only the
+	 * start is fixed by the ceremony; the end is an intentional approximation
+	 * so the event shows as a block rather than a zero-minute marker.
+	 */
+	calendar: {
+		title: "Lemuel & Michal's Wedding",
+		end: new Date('2027-02-09T21:00:00+08:00'),
+		zoomIntro: 'Join us online',
+		invitationLabel: 'Your invitation'
+	},
 
 	dateLabel,
 
