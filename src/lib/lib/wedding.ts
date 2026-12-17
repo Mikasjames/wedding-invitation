@@ -37,6 +37,10 @@ function part(type: Intl.DateTimeFormatPartTypes): string {
 const dateShort = `${part('month')} · ${part('day')} · ${part('year')}`;
 
 export const wedding = {
+	/** Canonical origin, matching `static/CNAME`. Link scrapers such as Meta's
+	 *  require absolute URLs for `og:image` and `og:url`. */
+	siteUrl: 'https://draft-rsvp.mikasjames.com',
+
 	names: 'Lemuel & Michal',
 
 	monogram: 'L & M',
