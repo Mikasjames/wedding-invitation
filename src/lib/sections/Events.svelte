@@ -1,8 +1,10 @@
 <script lang="ts">
 	import { scrollReveal } from '$lib/actions/scroll-reveal';
+	import AddToCalendar from '$lib/calendar/AddToCalendar.svelte';
 	import MonogramMedallion from '$lib/components/MonogramMedallion.svelte';
 	import SectionEdge from '$lib/components/SectionEdge.svelte';
 	import { wedding } from '$lib/lib/wedding';
+	import { invitationLink } from '$lib/rsvp/message';
 	import type { RsvpFlow } from '$lib/rsvp/rsvp.svelte';
 
 	interface Props {
@@ -18,6 +20,15 @@
 	});
 	const isZoom = $derived(mode === 'zoom');
 	const isResolving = $derived(mode === 'loading');
+
+	// A guest who has resolved to a household gets their personal capability
+	// link. Anyone else — the public page, or a failed lookup — gets the public
+	// invitation rather than embedding a code that resolved to nothing.
+	const invitationUrl = $derived(
+		flow?.household && flow.code
+			? invitationLink(wedding.siteUrl, flow.code)
+			: `${wedding.siteUrl}/`
+	);
 
 	function mapUrl(map: { lat: number; lng: number }): string {
 		return `https://www.google.com/maps/search/?api=1&query=${map.lat},${map.lng}`;
@@ -51,6 +62,7 @@
 				<p class="mt-6 font-body text-[11px] leading-relaxed text-ink/50">
 					{wedding.dateLabel} · {wedding.city} ({wedding.timeZoneLabel})
 				</p>
+				<AddToCalendar class="mt-8" mode="zoom" {invitationUrl} />
 			</div>
 		{:else}
 			<div class="relative mt-2 w-full max-w-2xl">
@@ -104,6 +116,10 @@
 						</li>
 					{/each}
 				</ol>
+
+				<div class="mt-10" use:scrollReveal={{ delay: 160, variant: 'up' }}>
+					<AddToCalendar mode="in-person" {invitationUrl} />
+				</div>
 			</div>
 		{/if}
 	</div>
