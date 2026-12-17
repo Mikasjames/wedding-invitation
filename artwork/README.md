@@ -32,10 +32,39 @@ static/names.svg             6.2 KB
 artwork/gcash-qr-source.jpg  GCash "My QR" screenshot, 1036x2000
   -> node artwork/build-gcash-qr.mjs  decode, re-encode, re-composite badge
 static/images/gcash-qr.png   650x650, 57 modules + badge, 27 KB
+
+artwork/photos/hero.jpg                close-up portrait source, 2048x1365
+artwork/photos/candidate_2.jpg         cinematic interlude source, 2048x1365
+artwork/photos/candidate_1.jpg         unused alternate, kept out of static/
+  -> node artwork/build-photos.mjs     resize x 480/960/1440/2048, strip EXIF
+static/images/photos/{portrait,interlude}-{width}.{avif,webp,jpg}
+  -> node artwork/build-og-image.mjs   photo + ivory type panel, 1200x630
+static/images/og.jpg           JPEG, ~98 KB
 ```
 
 All steps are idempotent: re-running them from the originals reproduces the
 committed output byte for byte. Verified, not assumed.
+
+## The photos
+
+The three 2048x1365 originals live in `artwork/photos/` so they are not
+published alongside their own derivatives. `build-photos.mjs` builds the two
+in use — `hero.jpg` as the framed portrait and `candidate_2.jpg` as the wide
+interlude — at 480 / 960 / 1440 / 2048 in AVIF, WebP and JPEG. Candidate 1 is
+kept as an alternate and deliberately not built.
+
+`ResponsivePhoto.svelte` renders the `<picture>` with those widths, so keep the
+two lists in step. The portrait is eager with `fetchpriority="low"` (ready when
+the envelope opens, not competing with the seal); the interlude is lazy. The
+section wrappers own the crop and mat, and the component applies the subtle
+desaturation/warm grade that helps the garden greens sit beside the palette.
+
+`build-og-image.mjs` crops `hero.jpg` into the 1200x630 share card, sets the
+names/date/city from `wedding.ts`, and writes `static/images/og.jpg`. It
+unpacks the WOFF2 faces with `woff2_decompress` into a temp directory because
+resvg reads TTF only; the variable fonts' default Light/Thin instances are the
+intended weights for the card. JPEG rather than PNG keeps the photographic card
+around 100 KB and acceptable to every social preview crawler.
 
 ## Two svgo configs, on purpose
 

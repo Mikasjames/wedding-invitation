@@ -44,6 +44,13 @@ export const wedding = {
 	description:
 		'We are getting married. Join us for an evening of vows, music and karaoke.',
 
+	/** The two keepsake photos and their captions; see artwork/build-photos.mjs. */
+	photos: {
+		portraitLabel: 'With love',
+		portraitAlt: 'Lemuel and Michal smiling together in a flower garden',
+		interludeAlt: 'Lemuel and Michal sharing a quiet moment surrounded by flowers'
+	},
+
 	start,
 
 	dateLabel,
