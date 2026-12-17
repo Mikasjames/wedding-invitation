@@ -3,7 +3,7 @@
  *  which resolves to a different instant on every guest's machine. */
 const TIME_ZONE = 'Asia/Manila';
 
-const start = new Date('2027-02-09T16:00:00+08:00');
+const start = new Date('2027-02-09T15:00:00+08:00');
 
 /** Always in Philippine time, whatever the guest's own zone. The ceremony
  *  happens there, not where they happen to be reading. */
