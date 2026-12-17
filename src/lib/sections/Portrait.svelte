@@ -11,7 +11,7 @@
 	envelope opens without competing with the preloaded seal or webfonts, and it
 	stays lazy-safe because it sits just below the hero on most screens.
 -->
-<section class="relative overflow-hidden bg-ivory px-6 pt-0 pb-24 sm:pt-4">
+<section class="relative overflow-hidden bg-ivory px-6 pt-0 pb-12 sm:pt-4">
 	<div class="relative z-10 mx-auto w-full max-w-md" use:scrollReveal={{ variant: 'up' }}>
 		<PhotoFrame
 			name="portrait"
