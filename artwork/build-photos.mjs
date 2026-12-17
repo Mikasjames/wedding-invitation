@@ -4,7 +4,7 @@
  *
  * Sources live in artwork/photos/ and are never published: static/ is served
  * verbatim, and the 2048px originals would ride along beside their own
- * derivatives. candidate_1.jpg is kept as an alternate and is not built.
+ * derivatives. candidate_2.jpg is kept as an alternate and is not built.
  *
  * Usage:
  *   node artwork/build-photos.mjs
@@ -24,7 +24,7 @@ const outDir = join(here, '..', 'static', 'images', 'photos');
 /** Output basenames and their source files. */
 const PHOTOS = [
 	{ name: 'portrait', source: 'hero.jpg' },
-	{ name: 'interlude', source: 'candidate_2.jpg' }
+	{ name: 'interlude', source: 'candidate_1.jpg' }
 ];
 
 /** Keep in step with ResponsivePhoto.svelte's default widths. */

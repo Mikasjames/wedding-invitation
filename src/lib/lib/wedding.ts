@@ -48,7 +48,7 @@ export const wedding = {
 	photos: {
 		portraitLabel: 'With love',
 		portraitAlt: 'Lemuel and Michal smiling together in a flower garden',
-		interludeAlt: 'Lemuel and Michal sharing a quiet moment surrounded by flowers'
+		interludeAlt: 'Lemuel and Michal sitting together among the flowers, smiling at the camera'
 	},
 
 	start,

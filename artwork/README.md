@@ -34,8 +34,8 @@ artwork/gcash-qr-source.jpg  GCash "My QR" screenshot, 1036x2000
 static/images/gcash-qr.png   650x650, 57 modules + badge, 27 KB
 
 artwork/photos/hero.jpg                close-up portrait source, 2048x1365
-artwork/photos/candidate_2.jpg         cinematic interlude source, 2048x1365
-artwork/photos/candidate_1.jpg         unused alternate, kept out of static/
+artwork/photos/candidate_1.jpg         wide interlude source, 2048x1365
+artwork/photos/candidate_2.jpg         unused alternate, kept out of static/
   -> node artwork/build-photos.mjs     resize x 480/960/1440/2048, strip EXIF
 static/images/photos/{portrait,interlude}-{width}.{avif,webp,jpg}
   -> node artwork/build-og-image.mjs   photo + ivory type panel, 1200x630
@@ -49,8 +49,8 @@ committed output byte for byte. Verified, not assumed.
 
 The three 2048x1365 originals live in `artwork/photos/` so they are not
 published alongside their own derivatives. `build-photos.mjs` builds the two
-in use — `hero.jpg` as the framed portrait and `candidate_2.jpg` as the wide
-interlude — at 480 / 960 / 1440 / 2048 in AVIF, WebP and JPEG. Candidate 1 is
+in use — `hero.jpg` as the framed portrait and `candidate_1.jpg` as the wide
+interlude — at 480 / 960 / 1440 / 2048 in AVIF, WebP and JPEG. Candidate 2 is
 kept as an alternate and deliberately not built.
 
 `ResponsivePhoto.svelte` renders the `<picture>` with those widths, so keep the
