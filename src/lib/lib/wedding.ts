@@ -57,6 +57,18 @@ export const wedding = {
 
 	start,
 
+	/**
+	 * The calendar entry runs from `start` until the evening closes. Only the
+	 * start is fixed by the ceremony; the end is an intentional approximation
+	 * so the event shows as a block rather than a zero-minute marker.
+	 */
+	calendar: {
+		title: "Lemuel & Michal's Wedding",
+		end: new Date('2027-02-09T21:00:00+08:00'),
+		zoomIntro: 'Join us online',
+		invitationLabel: 'Your invitation'
+	},
+
 	dateLabel,
 
 	dateShort,
