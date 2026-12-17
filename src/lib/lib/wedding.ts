@@ -46,7 +46,7 @@ export const wedding = {
 	monogram: 'L & M',
 
 	description:
-		'We are getting married. Join us for an evening of vows, music and karaoke.',
+		'We are getting married on 9 February 2027! Join us as we celebrate our vows, love, and a new beginning. Check your invitation for your event details and to RSVP.',
 
 	/** The two keepsake photos, their label and alt text; see artwork/build-photos.mjs. */
 	photos: {
