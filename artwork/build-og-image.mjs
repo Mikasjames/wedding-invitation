@@ -103,8 +103,15 @@ try {
 	</g>
 	<path d="M980 120l2.6 8 8 2.6-8 2.6-2.6 8-2.6-8-8-2.6 8-2.6Z" fill="#cdb59b" opacity="0.95"/>
 
-	<text x="980" y="286" text-anchor="middle" font-family="Pinyon Script" font-size="84" fill="#3e4854">${escapeXml(firstName)}</text>
-	<text x="980" y="370" text-anchor="middle" font-family="Pinyon Script" font-size="84" fill="#3e4854">${secondName ? `&amp; ${escapeXml(secondName)}` : ''}</text>
+	<!--
+		Pinyon Script's swashes put the ink of each line a different distance
+		right of its advance box, so a plain text-anchor="middle" reads as
+		off-centre beside the ornaments. These x values and baselines were
+		measured from the rendered ink bounds: both lines centre on panel x=980
+		and sit evenly between the two ornaments.
+	-->
+	<text x="968" y="270" text-anchor="middle" font-family="Pinyon Script" font-size="84" fill="#3e4854">${escapeXml(firstName)}</text>
+	<text x="959" y="354" text-anchor="middle" font-family="Pinyon Script" font-size="84" fill="#3e4854">${secondName ? `&amp; ${escapeXml(secondName)}` : ''}</text>
 
 	<g stroke="#74838f" stroke-width="1.25" opacity="0.65">
 		<line x1="888" y1="424" x2="952" y2="424"/>
