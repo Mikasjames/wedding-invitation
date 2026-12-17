@@ -25,7 +25,7 @@
 </script>
 
 <section class="relative overflow-hidden bg-powder/40 px-6 py-24">
-	<SectionEdge />
+	<SectionEdge color="#e3d9d3" />
 
 	<div class="relative z-10 mx-auto flex max-w-3xl flex-col items-center text-center">
 		<div class="flex flex-col items-center" use:scrollReveal>
