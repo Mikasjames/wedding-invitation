@@ -84,10 +84,8 @@ describe('normalizeCode', () => {
 	// would otherwise produce 40-odd characters and a "your invitation is
 	// invalid" message for a perfectly good code.
 	it('survives a whole pasted URL', () => {
-		expect(extractCode('https://draft-rsvp.mikasjames.com/?code=w8k9jptr4m')).toBe(
-			'W8K9JPTR4M'
-		);
-		expect(extractCode('https://draft-rsvp.mikasjames.com/rsvp/?code=W8K9JPTR4M')).toBe(
+		expect(extractCode('https://lemuelandmichal.love/?code=w8k9jptr4m')).toBe('W8K9JPTR4M');
+		expect(extractCode('https://lemuelandmichal.love/rsvp/?code=W8K9JPTR4M')).toBe(
 			'W8K9JPTR4M'
 		);
 		expect(extractCode('https://x.example/?a=1&code=W8K9JPTR4M&b=2')).toBe('W8K9JPTR4M');
@@ -99,7 +97,7 @@ describe('normalizeCode', () => {
 	});
 
 	it('finds nothing when there is no code to find', () => {
-		expect(extractCode('https://draft-rsvp.mikasjames.com/')).toBeNull();
+		expect(extractCode('https://lemuelandmichal.love/')).toBeNull();
 		expect(extractCode('')).toBeNull();
 		expect(extractCode(null)).toBeNull();
 	});
