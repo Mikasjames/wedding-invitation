@@ -360,7 +360,7 @@
 		</form>
 
 		<p class="mt-6 font-body text-[11px] text-ink/50">
-			Cannot find your code? Write to
+			Cannot find your code? Email our
 			{#if wedding.rsvp.contactEmail}
 				<a href={`mailto:${wedding.rsvp.contactEmail}`} class="underline underline-offset-4">
 					{wedding.rsvp.contact}

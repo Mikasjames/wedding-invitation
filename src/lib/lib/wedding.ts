@@ -173,8 +173,8 @@ dressCode: {
 		 * a placeholder mailbox, so the flow renders the name as plain text instead
 		 * of a `mailto:` that bounces.
 		 */
-		contact: 'to be announced',
-		contactEmail: '',
+		contact: 'RSVP helper',
+		contactEmail: 'mikasjames@gmail.com',
 
 		/** Dead — RSVPs go to Firestore through src/lib/rsvp/ now. */
 		endpoint: 'https://formspree.io/f/YOUR-FORM-ID'
