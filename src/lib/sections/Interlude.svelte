@@ -16,6 +16,8 @@
 			name="interlude"
 			alt={wedding.photos.interludeAlt}
 			sizes="(min-width: 968px) 872px, calc(100vw - 4.5rem)"
+			mobileName="interlude-tall"
+			mobileSizes="calc(100vw - 4.5rem)"
 			imgClass="aspect-[4/5] w-full object-cover object-right sm:aspect-[3/2] sm:object-center"
 			loading="lazy"
 		/>

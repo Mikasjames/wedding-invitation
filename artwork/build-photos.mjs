@@ -31,6 +31,21 @@ const PHOTOS = [
 const WIDTHS = [480, 960, 1440, 2048];
 
 /**
+ * Mobile shows the interlude as a 4:5 crop anchored to the right edge. Serving
+ * the full 3:2 file there made object-cover scale it 1.875x while clipping half
+ * of it away, so the browser requested a 960px file for a ~590 CSS px render.
+ * These derivatives ship only the visible right-hand 4:5 region (1365 * 4/5 =
+ * 1092 wide) at widths sized for the box itself. 1080 is just under the source
+ * crop's native width; wider renders cannot add detail.
+ */
+const TALL = {
+	name: 'interlude-tall',
+	source: 'candidate_1.jpg',
+	crop: ['-gravity', 'East', '-crop', '1092x1365+0+0', '+repage'],
+	widths: [480, 720, 960, 1080]
+};
+
+/**
  * AVIF and WebP carry almost every modern view; the JPEG is the fallback for
  * old in-app browsers and is compressed harder because it is rarely chosen.
  */
@@ -45,24 +60,30 @@ const FORMATS = [
 
 mkdirSync(outDir, { recursive: true });
 
-for (const photo of PHOTOS) {
+function build(photo, width) {
 	const source = join(sourceDir, photo.source);
 
-	for (const width of WIDTHS) {
-		for (const { ext, args } of FORMATS) {
-			const out = join(outDir, `${photo.name}-${width}.${ext}`);
-			execFileSync('magick', [
-				source,
-				'-resize',
-				`${width}x>`,
-				'-strip',
-				...args,
-				out
-			]);
-			const kb = (statSync(out).size / 1024).toFixed(0);
-			console.log(`${photo.name}-${width}.${ext}  ${kb} KB`);
-		}
+	for (const { ext, args } of FORMATS) {
+		const out = join(outDir, `${photo.name}-${width}.${ext}`);
+		execFileSync('magick', [
+			source,
+			...(photo.crop ?? []),
+			'-resize',
+			`${width}x>`,
+			'-strip',
+			...args,
+			out
+		]);
+		const kb = (statSync(out).size / 1024).toFixed(0);
+		console.log(`${photo.name}-${width}.${ext}  ${kb} KB`);
 	}
 }
 
-console.log(`wrote ${PHOTOS.length * WIDTHS.length * FORMATS.length} files to static/images/photos`);
+for (const photo of PHOTOS) {
+	for (const width of WIDTHS) build(photo, width);
+}
+
+for (const width of TALL.widths) build(TALL, width);
+
+const files = (PHOTOS.length * WIDTHS.length + TALL.widths.length) * FORMATS.length;
+console.log(`wrote ${files} files to static/images/photos`);
