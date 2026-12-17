@@ -51,6 +51,26 @@ pnpm preview
 
 Pushes to `main` deploy via `.github/workflows/deploy.yml` to GitHub Pages. The build step reads the `PUBLIC_FIREBASE_*` **repository secrets**; without them the site still deploys, and the RSVP section says RSVPs are not open yet.
 
+### Custom domain
+
+The site is served from `https://lemuelandmichal.love`. Set it once under **Settings → Pages → Custom domain**; because this repo publishes with a GitHub Actions workflow, that setting is authoritative and a `CNAME` file in the build is not required. `static/CNAME` still mirrors it because `scripts/seed-rsvps.mjs` reads that file when it writes invitation links.
+
+DNS is at the registrar (Spaceship), not GitHub. Remove the parking records and point the apex at GitHub Pages, with `www` as a CNAME to the account's Pages host:
+
+| Type | Host | Value |
+| --- | --- | --- |
+| A | `@` | `185.199.108.153` |
+| A | `@` | `185.199.109.153` |
+| A | `@` | `185.199.110.153` |
+| A | `@` | `185.199.111.153` |
+| AAAA | `@` | `2606:50c0:8000::153` |
+| AAAA | `@` | `2606:50c0:8001::153` |
+| AAAA | `@` | `2606:50c0:8002::153` |
+| AAAA | `@` | `2606:50c0:8003::153` |
+| CNAME | `www` | `mikasjames.github.io` |
+
+Wait for the Pages DNS check to pass, then enable **Enforce HTTPS** once the certificate is approved. Keep `wedding.siteUrl` in `src/lib/lib/wedding.ts` in step with `static/CNAME`: it supplies the canonical link and the absolute `og:url` / `og:image` URLs that link scrapers require.
+
 ## Typefaces
 
 The invitation's faces are declared as Tailwind theme variables in `src/app.css` (`--font-display`, `--font-body`, `--font-names`).

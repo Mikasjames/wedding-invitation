@@ -35,6 +35,7 @@
 	<title>{wedding.names} · {wedding.dateLabel}</title>
 	<meta name="description" content={wedding.description} />
 
+	<link rel="canonical" href="{wedding.siteUrl}/" />
 	<meta property="og:type" content="website" />
 	<meta property="og:url" content="{wedding.siteUrl}/" />
 	<meta property="og:title" content="{wedding.names} — {wedding.dateLabel}" />
