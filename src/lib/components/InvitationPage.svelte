@@ -36,12 +36,17 @@
 	<meta name="description" content={wedding.description} />
 
 	<meta property="og:type" content="website" />
+	<meta property="og:url" content="{wedding.siteUrl}/" />
 	<meta property="og:title" content="{wedding.names} — {wedding.dateLabel}" />
 	<meta property="og:description" content={wedding.description} />
-	<meta property="og:image" content="/images/og.jpg" />
+	<meta property="og:image" content="{wedding.siteUrl}/images/og.jpg" />
+	<meta property="og:image:type" content="image/jpeg" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content="Lemuel and Michal — 9 February 2027" />
 
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:image" content="/images/og.jpg" />
+	<meta name="twitter:image" content="{wedding.siteUrl}/images/og.jpg" />
 
 	<link rel="preload" as="image" href="/seal.svg" fetchpriority="high" />
 </svelte:head>
