@@ -178,6 +178,13 @@ pnpm seed --import
 
 See `scripts/README.md` for the columns and what the flag is protecting.
 
+Guest messages are read together in the dashboard's **Messages** view, above the
+guest list. It is linkable as `/admin/?view=messages`, renders from the same
+loaded rows (no extra Firestore query), and keeps archived households marked
+rather than hidden. There is no query pagination on purpose: the dashboard reads
+the whole collection once for the totals, so a second paginated read would only
+add reads and a competing source of truth.
+
 Two things to keep in step by hand, because nothing enforces it — the rules
 cannot read the config file, and the config file cannot read the rules:
 

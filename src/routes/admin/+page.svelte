@@ -6,10 +6,15 @@
 	import HouseholdBadges from '$lib/admin/HouseholdBadges.svelte';
 	import HouseholdCard from '$lib/admin/HouseholdCard.svelte';
 	import HouseholdDetail from '$lib/admin/HouseholdDetail.svelte';
+	import MessagesList from '$lib/admin/MessagesList.svelte';
 	import { AdminSession } from '$lib/admin/auth.svelte';
 	import { capacityStanding } from '$lib/admin/capacity';
 	import { downloadCsv } from '$lib/admin/download';
 	import { GuestList } from '$lib/admin/guests.svelte';
+	import { guestMessages } from '$lib/admin/messages';
+	import { browser } from '$app/environment';
+	import { replaceState } from '$app/navigation';
+	import { page } from '$app/state';
 	import {
 		FILTERS,
 		type Filter,
@@ -132,6 +137,46 @@
 	let adding = $state(false);
 
 	/**
+	 * Which of the dashboard's two views is on screen.
+	 *
+	 * A view on this page rather than a second route: messages are a projection of
+	 * the rows already loaded for the totals strip, and `/admin/messages` would
+	 * repeat the auth boot and the collection read to show the same data.
+	 * `/admin/?view=messages` is kept in the URL so the messages view can be
+	 * bookmarked or reopened without a new route.
+	 */
+	type View = 'guests' | 'messages';
+
+	function initialView(): View {
+		if (!browser) return 'guests';
+
+		return new URL(window.location.href).searchParams.get('view') === 'messages'
+			? 'messages'
+			: 'guests';
+	}
+
+	let view = $state<View>(initialView());
+
+	function showView(next: View) {
+		view = next;
+
+		const url = new URL(page.url);
+
+		if (next === 'messages') url.searchParams.set('view', 'messages');
+		else url.searchParams.delete('view');
+
+		replaceState(url, page.state);
+	}
+
+	/**
+	 * Derived once from the loaded rows, not per render or search keystroke.
+	 *
+	 * No pagination: the whole collection is already in `guests.rows`, so a
+	 * paginated query would add reads rather than remove them.
+	 */
+	const messages = $derived(guestMessages(guests.rows));
+
+	/**
 	 * The one household whose detail is open, or `null`.
 	 *
 	 * A single code rather than a `Set`. The detail is a full-width panel, two of
@@ -237,6 +282,35 @@
 			{/if}
 		</header>
 
+		{#if configured && auth.ready && auth.user && guests.phase === 'ready'}
+			<div class="flex flex-wrap items-center gap-2" role="group" aria-label="Dashboard view">
+				<button
+					type="button"
+					onclick={() => showView('guests')}
+					aria-pressed={view === 'guests'}
+					class="rounded-full border px-4 py-2 font-body text-[10px] font-medium tracking-[0.24em] uppercase transition
+						{view === 'guests'
+						? 'border-plum bg-plum text-champagne'
+						: 'border-gold/30 text-ink/60 hover:opacity-80'}"
+				>
+					Guest list
+				</button>
+
+				<button
+					type="button"
+					onclick={() => showView('messages')}
+					aria-pressed={view === 'messages'}
+					class="rounded-full border px-4 py-2 font-body text-[10px] font-medium tracking-[0.24em] uppercase transition
+						{view === 'messages'
+						? 'border-plum bg-plum text-champagne'
+						: 'border-gold/30 text-ink/60 hover:opacity-80'}"
+				>
+					Messages
+					<span class="opacity-70">{messages.length}</span>
+				</button>
+			</div>
+		{/if}
+
 		{#if !configured}
 			<AdminPanel title="Not configured">
 				<p class="font-display text-lg text-ink/70">
@@ -297,6 +371,8 @@
 			<AdminPanel title="Loading">
 				<p class="font-display text-lg text-ink/50">Fetching the guest list…</p>
 			</AdminPanel>
+		{:else if view === 'messages'}
+			<MessagesList {messages} />
 		{:else}
 			<!--
 				Totals first, because they are the payoff: when this strip agrees with

@@ -48,6 +48,13 @@ test.describe('the admin dashboard', () => {
 		await expect(page.getByRole('button', { name: /add a household/i })).toHaveCount(0);
 	});
 
+	// The view switcher only exists once the list is loaded and authorised; on an
+	// unconfigured build there is nothing for either view to show.
+	test('never offers the messages view it cannot load', async ({ page }) => {
+		await expect(page.getByRole('button', { name: /messages/i })).toHaveCount(0);
+		await expect(page.getByText(/no messages from guests yet/i)).toHaveCount(0);
+	});
+
 	test('renders no guest data', async ({ page }) => {
 		await expect(page.locator('table')).toHaveCount(0);
 		await expect(page.getByText(/seats invited/i)).toHaveCount(0);
