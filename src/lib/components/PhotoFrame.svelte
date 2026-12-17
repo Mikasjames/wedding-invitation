@@ -8,6 +8,9 @@
 		sizes: string;
 		/** Full class string for the <img>; callers own the crop/aspect ratio. */
 		imgClass: string;
+		/** Optional mobile-only derivative (see ResponsivePhoto). */
+		mobileName?: string;
+		mobileSizes?: string;
 		loading?: 'eager' | 'lazy';
 		fetchpriority?: 'high' | 'low' | 'auto';
 		class?: string;
@@ -19,6 +22,8 @@
 		alt,
 		sizes,
 		imgClass,
+		mobileName,
+		mobileSizes,
 		loading = 'lazy',
 		fetchpriority = 'auto',
 		class: className = '',
@@ -28,7 +33,16 @@
 
 <figure class="photo-mat {className}">
 	<div class="photo-window">
-		<ResponsivePhoto {name} {alt} {sizes} {loading} {fetchpriority} class={imgClass} />
+		<ResponsivePhoto
+			{name}
+			{alt}
+			{sizes}
+			{mobileName}
+			{mobileSizes}
+			{loading}
+			{fetchpriority}
+			class={imgClass}
+		/>
 		<span class="photo-wash" aria-hidden="true"></span>
 	</div>
 	{#if caption}

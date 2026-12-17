@@ -36,8 +36,10 @@ static/images/gcash-qr.png   650x650, 57 modules + badge, 27 KB
 artwork/photos/hero.jpg                close-up portrait source, 2048x1365
 artwork/photos/candidate_1.jpg         wide interlude source, 2048x1365
 artwork/photos/candidate_2.jpg         unused alternate, kept out of static/
-  -> node artwork/build-photos.mjs     resize x 480/960/1440/2048, strip EXIF
+  -> node artwork/build-photos.mjs     resize x 480/960/1440/2048 (+ 4:5 tall
+                                       interlude crop x 480/720/960/1080), strip EXIF
 static/images/photos/{portrait,interlude}-{width}.{avif,webp,jpg}
+static/images/photos/interlude-tall-{width}.{avif,webp,jpg}
   -> node artwork/build-og-image.mjs   photo + ivory type panel, 1200x630
 static/images/og.jpg           JPEG, ~98 KB
 ```
@@ -58,6 +60,15 @@ two lists in step. The portrait is eager with `fetchpriority="low"` (ready when
 the envelope opens, not competing with the seal); the interlude is lazy. The
 section wrappers own the crop and mat, and the component applies the subtle
 desaturation/warm grade that helps the garden greens sit beside the palette.
+
+Below `sm` the interlude is shown as a 4:5 crop anchored to the right edge.
+Serving the 3:2 file there made `object-cover` scale it 1.875x while clipping
+half away, so the browser picked a 960px file for a ~590 CSS px render and the
+couple looked soft. `build-photos.mjs` therefore also crops the right-hand 4:5
+region (1092x1365, east gravity) into `interlude-tall-{480,720,960,1080}` and
+`Interlude.svelte` serves that set below 640px via `<source media>`. 1080 is
+just under the crop's native width — wider variants cannot add detail. The
+desktop `sizes` stays honest because the tall box has the image's own aspect.
 
 `build-og-image.mjs` crops `hero.jpg` into the 1200x630 share card, sets the
 names/date/city from `wedding.ts`, and writes `static/images/og.jpg`. It
