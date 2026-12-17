@@ -39,7 +39,7 @@ test.describe('opening types', () => {
 		for (const route of ['/', '/envelope/', '/curtain/']) {
 			await page.goto(route);
 			await expect(page.getByText('Save the date')).toBeAttached();
-			await expect(page).toHaveTitle(/Michal & Lemuel/);
+			await expect(page).toHaveTitle(`${wedding.names} · ${wedding.dateLabel}`);
 		}
 	});
 

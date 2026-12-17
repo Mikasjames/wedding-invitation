@@ -3,7 +3,9 @@
 	import { page } from '$app/state';
 	import Reveal from './Reveal.svelte';
 	import Hero from '$lib/sections/Hero.svelte';
+	import Portrait from '$lib/sections/Portrait.svelte';
 	import Events from '$lib/sections/Events.svelte';
+	import Interlude from '$lib/sections/Interlude.svelte';
 	import Attire from '$lib/sections/Attire.svelte';
 	import Rsvp from '$lib/sections/Rsvp.svelte';
 	import Registry from '$lib/sections/Registry.svelte';
@@ -36,17 +38,19 @@
 	<meta property="og:type" content="website" />
 	<meta property="og:title" content="{wedding.names} — {wedding.dateLabel}" />
 	<meta property="og:description" content={wedding.description} />
-	<meta property="og:image" content="/images/og.png" />
+	<meta property="og:image" content="/images/og.jpg" />
 
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:image" content="/images/og.png" />
+	<meta name="twitter:image" content="/images/og.jpg" />
 
 	<link rel="preload" as="image" href="/seal.svg" fetchpriority="high" />
 </svelte:head>
 
 <Reveal {kind} monogram={wedding.monogram} hint="">
 	<Hero />
+	<Portrait />
 	<Events {flow} />
+	<Interlude />
 	<Attire />
 	<Rsvp {flow} />
 	<Registry />
