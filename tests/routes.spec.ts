@@ -108,6 +108,50 @@ test.describe('opening types', () => {
 	});
 });
 
+test.describe('favicon', () => {
+	test('every route links the three icons exactly once', async ({ page }) => {
+		for (const route of ['/', '/rsvp/', '/admin/']) {
+			await page.goto(route);
+
+			const links = await page
+				.locator('link[rel~="icon"], link[rel="apple-touch-icon"]')
+				.evaluateAll((els) =>
+					els.map((el) => [
+						el.getAttribute('rel'),
+						new URL(el.getAttribute('href')!, location.href).pathname
+					])
+				);
+
+			expect(links, `icons on ${route}`).toEqual([
+				['icon', '/favicon.svg'],
+				['icon', '/favicon.ico'],
+				['apple-touch-icon', '/apple-touch-icon.png']
+			]);
+		}
+	});
+
+	test('icon files resolve and the SVG is the wedding seal', async ({ request }) => {
+		const svg = await request.get('/favicon.svg');
+		expect(svg.ok()).toBe(true);
+		expect(svg.headers()['content-type']).toContain('image/svg+xml');
+		const body = await svg.text();
+		expect(body).toContain('<svg');
+		expect(body).not.toContain('svelte-logo');
+
+		const ico = await request.get('/favicon.ico');
+		expect(ico.ok()).toBe(true);
+		const icoBytes = await ico.body();
+		// ICO header: reserved 0, type 1, followed by the image count.
+		expect([...icoBytes.subarray(0, 4)]).toEqual([0, 0, 1, 0]);
+		expect(icoBytes.byteLength).toBeGreaterThan(1000);
+
+		const touch = await request.get('/apple-touch-icon.png');
+		expect(touch.ok()).toBe(true);
+		expect(touch.headers()['content-type']).toContain('image/png');
+		expect((await touch.body()).byteLength).toBeGreaterThan(1000);
+	});
+});
+
 test.describe('type specimen', () => {
 	test('renders every family in the manifest', async ({ page }) => {
 		await page.goto('/fonts/');
