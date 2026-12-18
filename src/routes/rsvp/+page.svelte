@@ -1,7 +1,6 @@
 <script lang="ts">
 	import Ornament from '$lib/components/Ornament.svelte';
 	import RsvpFlow from '$lib/rsvp/RsvpFlow.svelte';
-	import favicon from '$lib/assets/favicon.svg';
 	import { wedding } from '$lib/lib/wedding';
 </script>
 
@@ -9,7 +8,6 @@
 	<title>RSVP · {wedding.names}</title>
 	<meta name="description" content="Kindly respond to the wedding of {wedding.names}." />
 
-	<link rel="icon" href={favicon} />
 	<meta name="robots" content="noindex" />
 </svelte:head>
 

@@ -1,5 +1,4 @@
 <script lang="ts">
-	import favicon from '$lib/assets/favicon.svg';
 	import AddHousehold from '$lib/admin/AddHousehold.svelte';
 	import AdminPanel from '$lib/admin/AdminPanel.svelte';
 	import AdminStat from '$lib/admin/AdminStat.svelte';
@@ -243,8 +242,6 @@
 <svelte:head>
 	<title>RSVP dashboard</title>
 	<meta name="robots" content="noindex" />
-
-	<link rel="icon" href={favicon} />
 </svelte:head>
 
 <!--
