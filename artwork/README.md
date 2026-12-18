@@ -29,6 +29,12 @@ artwork/names.svg            VTracer trace of the names, 3371x2269, 17 paths
   -> pnpm dlx svgo --config artwork/svgo-trace.config.mjs static/names.svg
 static/names.svg             6.2 KB
 
+artwork/favicon.svg          hand-authored wax-seal ampersand source
+  -> node artwork/build-favicon.mjs   SVG copy + ICO (16/32/48) + 180px touch icon
+static/favicon.svg           5.9 KB
+static/favicon.ico           16/32/48, 15 KB
+static/apple-touch-icon.png  180x180, opaque ivory, 9 KB
+
 artwork/gcash-qr-source.jpg  GCash "My QR" screenshot, 1036x2000
   -> node artwork/build-gcash-qr.mjs  decode, re-encode, re-composite badge
 static/images/gcash-qr.png   650x650, 57 modules + badge, 27 KB
@@ -177,6 +183,48 @@ different offsets — once dark, once inverted to white — which is what turns 
 flat pattern into an emboss, and CSS owns the strength. That is the reason the
 colour is baked here even though the lace is pure decoration: a `background-image`
 in an `<img>`-less context cannot inherit anything either.
+
+## The favicon
+
+`favicon.svg` is not traced: it is the one hand-authored vector here. The mark
+is a wax seal in deep slate (`#3e4854`) with the couple's ampersand in cream
+(`#ebded5`), a champagne ring and a four-point sparkle with two dots of
+confetti. It is the only place the ampersand appears on its own, and it ties
+the tab to the seal a guest breaks to open the envelope.
+
+**The ampersand is Cormorant Garamond italic's, not Pinyon Script's.** The
+hero names and the wax-seal monogram use Pinyon, so its ampersand was the
+obvious first choice, but at 16px that glyph is a loop and a diagonal slash
+with nothing joining them — it reads as a ribbon, not an `&`. Cormorant's
+italic ampersand keeps an open counter and a recognisable diagonal at 16px,
+and Cormorant Garamond is already the site's display face. The cream fill has
+a matching stroke painted behind it (`paint-order="stroke"`) to thicken the
+hairlines for small sizes without closing the counter.
+
+The seal silhouette is a closed Catmull-Rom curve through `R + A cos(8θ)`,
+which gives the gentle eight-lobed wax edge rather than a perfect circle. The
+sparkle is placed inside the ring so its champagne fill sits on slate and
+stays visible on both light and dark browser tabs.
+
+Three files ship from the one source, rebuilt by `node artwork/build-favicon.mjs`:
+
+- `static/favicon.svg` — served verbatim for modern browsers.
+- `static/favicon.ico` — 16, 32 and 48 packed into one ICO with ImageMagick.
+- `static/apple-touch-icon.png` — 180px opaque ivory field (`#ebded5`) with the
+  seal rendered at 132px and centred. iOS fills transparent corners with black,
+  so this one must never go back to a transparent background.
+
+All three are linked once from `src/app.html`; routes do not carry their own
+icon tags, so a new page cannot forget the favicon. Requires ImageMagick
+(`magick`). Rebuild with:
+
+```sh
+node artwork/build-favicon.mjs
+```
+
+The build is byte-for-byte idempotent. When retuning, check the mark at 16px on
+both light and dark tab backgrounds before judging the 180px version — the
+small render is the one that decides whether the ampersand survives.
 
 ## Why the originals need rewriting
 

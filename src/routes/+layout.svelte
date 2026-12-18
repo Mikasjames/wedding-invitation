@@ -1,6 +1,5 @@
 <script lang="ts">
 	import '../app.css';
-	import favicon from '$lib/assets/favicon.svg';
 	import { afterNavigate, disableScrollHandling, onNavigate } from '$app/navigation';
 	import { resetReveal } from '$lib/state/reveal.svelte';
 
@@ -17,9 +16,5 @@
 		window.scrollTo(0, 0);
 	});
 </script>
-
-<svelte:head>
-	<link rel="icon" href={favicon} />
-</svelte:head>
 
 {@render children()}
