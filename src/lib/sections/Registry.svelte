@@ -35,7 +35,7 @@
 				height="650"
 				loading="lazy"
 				decoding="async"
-				class="h-[195px] w-[195px] sm:h-[260px] sm:w-[260px]"
+				class="h-[12.1875rem] w-[12.1875rem] sm:h-[16.25rem] sm:w-[16.25rem]"
 			/>
 			<figcaption class="mt-5 flex flex-col items-center">
 				<p class="font-body text-[0.625rem] font-medium tracking-[0.34em] text-gold-deep uppercase">
