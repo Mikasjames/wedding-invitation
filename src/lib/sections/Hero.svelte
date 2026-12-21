@@ -111,7 +111,7 @@
 	</div>
 
 	<div class="relative z-10 flex max-w-md flex-col items-center text-center" data-hero-type>
-		<p class="font-body text-[10px] font-medium tracking-[0.34em] text-gold-deep uppercase">
+		<p class="font-body text-[0.625rem] font-medium tracking-[0.34em] text-gold-deep uppercase">
 			Save the date
 		</p>
 
@@ -134,7 +134,7 @@
 		<p class="font-display text-xl tracking-[0.06em] text-bronze sm:text-2xl">
 			{wedding.dateLabel}
 		</p>
-		<p class="mt-3 font-body text-[11px] font-medium tracking-[0.28em] text-bronze uppercase">
+		<p class="mt-3 font-body text-[0.6875rem] font-medium tracking-[0.28em] text-bronze uppercase">
 			{wedding.city}
 		</p>
 		{#if now > 0}
@@ -149,7 +149,7 @@
 					so a test or a screen reader never has to pick a breakpoint.
 				-->
 				<p
-					class="mt-8 hidden font-body text-[11px] font-medium tracking-[0.28em] text-gold-deep uppercase lg:block"
+					class="mt-8 hidden font-body text-[0.6875rem] font-medium tracking-[0.28em] text-gold-deep uppercase lg:block"
 					role="timer"
 				>
 					{#each units as unit, i (unit.label)}
@@ -175,7 +175,7 @@
 							>
 								{unit.value}
 							</span>
-							<span class="mt-2.5 font-body text-[9px] font-medium tracking-[0.28em] text-bronze uppercase">
+							<span class="mt-2.5 font-body text-[0.5625rem] font-medium tracking-[0.28em] text-bronze uppercase">
 								{unit.label}
 							</span>
 						</div>
