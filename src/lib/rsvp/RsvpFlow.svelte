@@ -82,7 +82,7 @@
 	data-rsvp
 >
 	{#if rsvp.unavailable}
-		<p class="font-body text-[10px] font-medium tracking-[0.34em] text-gold-deep uppercase">
+		<p class="font-body text-[0.625rem] font-medium tracking-[0.34em] text-gold-deep uppercase">
 			RSVP
 		</p>
 		<Ornament class="my-6" />
@@ -101,7 +101,7 @@
 			<span class="sr-only">Looking up your invitation</span>
 		</div>
 	{:else if rsvp.phase === 'confirmed' && rsvp.household}
-		<p class="font-body text-[10px] font-medium tracking-[0.34em] text-gold-deep uppercase">
+		<p class="font-body text-[0.625rem] font-medium tracking-[0.34em] text-gold-deep uppercase">
 			RSVP
 		</p>
 		<MonogramMedallion class="my-6 h-20 w-20 -rotate-3 text-xl" />
@@ -120,18 +120,18 @@
 		</p>
 
 		{#if isZoom && rsvp.household.status === 'attending'}
-			<p class="mt-4 font-body text-[11px] leading-relaxed text-ink/60">
+			<p class="mt-4 font-body text-[0.6875rem] leading-relaxed text-ink/60">
 				{wedding.zoom.note}
 			</p>
 		{/if}
 
 		{#if !isZoom && rsvp.household.status === 'declined'}
-			<p class="mt-4 rounded-2xl border border-gold/20 bg-ivory/70 px-5 py-4 font-body text-[11px] leading-relaxed text-ink/70">
+			<p class="mt-4 rounded-2xl border border-gold/20 bg-ivory/70 px-5 py-4 font-body text-[0.6875rem] leading-relaxed text-ink/70">
 				Can’t make it in person? You can still join us via Zoom. {wedding.zoom.note}
 			</p>
 		{/if}
 
-		<p class="mt-6 font-body text-[11px] leading-relaxed text-ink/50">
+		<p class="mt-6 font-body text-[0.6875rem] leading-relaxed text-ink/50">
 			Your reference is
 			<span class="tracking-[0.2em] text-ink/70">{rsvp.code}</span>. You can return to your
 			link and change this any time before {wedding.rsvp.deadline}.
@@ -141,23 +141,23 @@
 			<button
 				type="button"
 				onclick={copyLink}
-				class="w-full rounded-full border border-gold/30 px-6 py-3 font-body text-[11px] font-medium tracking-[0.28em] text-gold-deep uppercase transition hover:opacity-80"
+				class="w-full rounded-full border border-gold/30 px-6 py-3 font-body text-[0.6875rem] font-medium tracking-[0.28em] text-gold-deep uppercase transition hover:opacity-80"
 			>
 				{copied ? 'Link copied' : 'Copy my link'}
 			</button>
 			{#if copiedError}
-				<p class="font-body text-[11px] break-all text-ink/50">{rsvpLink(rsvp.code)}</p>
+				<p class="font-body text-[0.6875rem] break-all text-ink/50">{rsvpLink(rsvp.code)}</p>
 			{/if}
 			<button
 				type="button"
 				onclick={() => rsvp.edit()}
-				class="rounded-full border border-gold/30 bg-plum px-6 py-3 font-body text-[11px] font-medium tracking-[0.28em] text-champagne uppercase transition hover:opacity-90"
+				class="rounded-full border border-gold/30 bg-plum px-6 py-3 font-body text-[0.6875rem] font-medium tracking-[0.28em] text-champagne uppercase transition hover:opacity-90"
 			>
 				Change my answer
 			</button>
 		</div>
 	{:else if onForm && rsvp.household}
-		<p class="font-body text-[10px] font-medium tracking-[0.34em] text-gold-deep uppercase">
+		<p class="font-body text-[0.625rem] font-medium tracking-[0.34em] text-gold-deep uppercase">
 			RSVP
 		</p>
 		<Ornament class="my-6" />
@@ -176,7 +176,7 @@
 			{/if}
 		</p>
 		{#if isZoom && rsvp.canAttend}
-			<p class="mt-2 font-body text-[11px] leading-relaxed text-ink/50">
+			<p class="mt-2 font-body text-[0.6875rem] leading-relaxed text-ink/50">
 				{wedding.zoom.note}
 			</p>
 		{/if}
@@ -184,7 +184,7 @@
 		{#if rsvp.error}
 			<p
 				role="alert"
-				class="mt-6 w-full rounded-full border border-oxblood/30 bg-ivory px-5 py-3 font-body text-[11px] text-ink/70"
+				class="mt-6 w-full rounded-full border border-oxblood/30 bg-ivory px-5 py-3 font-body text-[0.6875rem] text-ink/70"
 			>
 				{rsvp.error}
 			</p>
@@ -205,7 +205,7 @@
 							type="button"
 							onclick={() => rsvp.setIntent('attending')}
 							aria-pressed={rsvp.intent === 'attending'}
-							class="rounded-full border px-4 py-3 font-body text-[11px] font-medium tracking-[0.2em] uppercase transition
+							class="rounded-full border px-4 py-3 font-body text-[0.6875rem] font-medium tracking-[0.2em] uppercase transition
 								{rsvp.intent === 'attending'
 								? 'border-plum bg-plum text-champagne'
 								: 'border-gold/30 text-ink/60 hover:opacity-80'}"
@@ -216,7 +216,7 @@
 							type="button"
 							onclick={() => rsvp.setIntent('declined')}
 							aria-pressed={rsvp.intent === 'declined'}
-							class="rounded-full border px-4 py-3 font-body text-[11px] font-medium tracking-[0.2em] uppercase transition
+							class="rounded-full border px-4 py-3 font-body text-[0.6875rem] font-medium tracking-[0.2em] uppercase transition
 								{rsvp.intent === 'declined'
 								? 'border-plum bg-plum text-champagne'
 								: 'border-gold/30 text-ink/60 hover:opacity-80'}"
@@ -255,7 +255,7 @@
 							+
 						</button>
 					</div>
-					<p class="font-body text-[11px] text-ink/50">
+					<p class="font-body text-[0.6875rem] text-ink/50">
 						{#if isZoom}
 							of {rsvp.seatsAllocated} {rsvp.seatsAllocated === 1 ? 'person' : 'people'} invited to join
 						{:else}
@@ -266,7 +266,7 @@
 						<button
 							type="button"
 							onclick={() => rsvp.setAllAttending()}
-							class="font-body text-[10px] font-medium tracking-[0.28em] text-gold-deep uppercase underline underline-offset-4"
+							class="font-body text-[0.625rem] font-medium tracking-[0.28em] text-gold-deep uppercase underline underline-offset-4"
 						>
 							All {rsvp.seatsAllocated} of you
 						</button>
@@ -294,7 +294,7 @@
 			{#if rsvp.canAttend}
 				<label class="flex w-full flex-col gap-2 text-left">
 					<span class="form-label">Message for us (optional)</span>
-					<span class="font-body text-[11px] leading-relaxed text-ink/50">
+					<span class="font-body text-[0.6875rem] leading-relaxed text-ink/50">
 						We’d love to read this during the celebration.
 					</span>
 					<textarea
@@ -309,13 +309,13 @@
 			<button
 				type="submit"
 				disabled={!rsvp.canSubmit || busy}
-				class="w-full rounded-full border border-gold/30 bg-plum px-6 py-3 font-body text-[11px] font-medium tracking-[0.28em] text-champagne uppercase transition hover:opacity-90 disabled:opacity-40"
+				class="w-full rounded-full border border-gold/30 bg-plum px-6 py-3 font-body text-[0.6875rem] font-medium tracking-[0.28em] text-champagne uppercase transition hover:opacity-90 disabled:opacity-40"
 			>
 				{busy ? 'Saving' : 'Confirm our RSVP'}
 			</button>
 		</form>
 	{:else}
-		<p class="font-body text-[10px] font-medium tracking-[0.34em] text-gold-deep uppercase">
+		<p class="font-body text-[0.625rem] font-medium tracking-[0.34em] text-gold-deep uppercase">
 			RSVP
 		</p>
 		<Ornament class="my-6" />
@@ -327,7 +327,7 @@
 		{#if rsvp.error}
 			<p
 				role="alert"
-				class="mt-6 w-full rounded-full border border-oxblood/30 bg-ivory px-5 py-3 font-body text-[11px] text-ink/70"
+				class="mt-6 w-full rounded-full border border-oxblood/30 bg-ivory px-5 py-3 font-body text-[0.6875rem] text-ink/70"
 			>
 				{rsvp.error}
 			</p>
@@ -353,13 +353,13 @@
 			<button
 				type="submit"
 				disabled={busy}
-				class="rounded-full border border-gold/30 bg-plum px-6 py-3 font-body text-[11px] font-medium tracking-[0.28em] text-champagne uppercase transition hover:opacity-90 disabled:opacity-40"
+				class="rounded-full border border-gold/30 bg-plum px-6 py-3 font-body text-[0.6875rem] font-medium tracking-[0.28em] text-champagne uppercase transition hover:opacity-90 disabled:opacity-40"
 			>
 				Continue
 			</button>
 		</form>
 
-		<p class="mt-6 font-body text-[11px] text-ink/50">
+		<p class="mt-6 font-body text-[0.6875rem] text-ink/50">
 			Cannot find your code? Email our
 			{#if wedding.rsvp.contactEmail}
 				<a href={`mailto:${wedding.rsvp.contactEmail}`} class="underline underline-offset-4">
