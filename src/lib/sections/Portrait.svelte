@@ -28,7 +28,7 @@
 		<PhotoFrame
 			name="portrait"
 			alt={wedding.photos.portraitAlt}
-			sizes="(min-width: 500px) 424px, calc(100vw - 4.5rem)"
+			sizes="(min-width: 44rem) and (max-width: 68rem) and (orientation: portrait) 528px, (min-width: 500px) 424px, calc(100vw - 4.5rem)"
 			imgClass="aspect-[3/2] w-full object-cover"
 			loading="eager"
 			fetchpriority="low"
