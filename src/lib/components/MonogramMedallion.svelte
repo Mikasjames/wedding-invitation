@@ -17,6 +17,6 @@
 	data-monogram
 >
 	<span class="absolute inset-0 rounded-full border border-gold/35"></span>
-	<span class="absolute inset-[4px] rounded-full border border-champagne-deep/60"></span>
+	<span class="absolute inset-[0.25rem] rounded-full border border-champagne-deep/60"></span>
 	<span class="relative font-names leading-none">{label}</span>
 </div>
