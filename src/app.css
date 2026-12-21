@@ -13,6 +13,13 @@
  */
 @import '@fontsource/pinyon-script/latin-400.css';
 
+/*
+	Portrait tablets: the same band where the root scales to 125% in `@layer
+	base` below. Components can use it to tune things that are sized in
+	viewport-relative units (like the botanicals) rather than rem.
+*/
+@custom-variant portrait-tablet (@media (min-width: 44rem) and (max-width: 68rem) and (orientation: portrait));
+
 @theme {
 	--font-display: 'Cormorant Garamond Variable', ui-serif, Georgia, serif;
 	--font-body: 'Montserrat Variable', ui-sans-serif, system-ui, sans-serif;
