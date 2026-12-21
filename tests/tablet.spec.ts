@@ -3,8 +3,8 @@ import { expect, test, type Page } from '@playwright/test';
 /**
  * Portrait tablets sit between the phone and desktop layouts. The invitation
  * scales its root up to 125% inside that band (704–1088px wide, portrait), so
- * the reading measure, type, photos, QR and envelope grow together. These
- * cover the iPad mini, 11-inch iPad/Pro, 12.9-inch Pro and 13-inch Pro.
+ * the reading measure, type, photos, QR, envelope and botanicals grow together.
+ * These cover the iPad mini, 11-inch iPad/Pro, 12.9-inch Pro and 13-inch Pro.
  */
 const PORTRAIT_TABLETS = [
 	{ label: 'iPad mini', width: 744, height: 1133 },
@@ -80,6 +80,34 @@ test.describe('portrait tablets', () => {
 		expect(metrics.namesWidth).toBeGreaterThanOrEqual(340);
 		expect(metrics.columnMaxWidth).toBe('560px');
 		expect(metrics.scrollWidth).toBeLessThanOrEqual(metrics.viewportWidth);
+	});
+
+	test('enlarge hero and footer botanicals on portrait tablets', async ({ page }) => {
+		for (const size of PORTRAIT_TABLETS) {
+			await page.setViewportSize({ width: size.width, height: size.height });
+			await page.goto('/');
+
+			const metrics = await page.evaluate(() => {
+				const measure = (selector: string) =>
+					[...document.querySelectorAll<HTMLElement>(selector)].map((el) => el.offsetWidth);
+				return {
+					hero: measure('img[data-sprig]'),
+					footer: measure('footer .footer-plant')
+				};
+			});
+
+			expect(metrics.hero, `${size.label} hero botanicals`).toHaveLength(2);
+			expect(metrics.hero[0], `${size.label} top-right plant`).toBeGreaterThanOrEqual(
+				size.width * 0.6
+			);
+			expect(metrics.hero[1], `${size.label} bottom-left plant`).toBeGreaterThanOrEqual(
+				size.width * 0.45
+			);
+
+			expect(metrics.footer, `${size.label} footer botanicals`).toHaveLength(2);
+			expect(metrics.footer[0], `${size.label} footer left plant`).toBeGreaterThanOrEqual(560);
+			expect(metrics.footer[1], `${size.label} footer right plant`).toBeGreaterThanOrEqual(480);
+		}
 	});
 
 	test('phone, landscape tablet, admin and font specimen stay at the base scale', async ({
