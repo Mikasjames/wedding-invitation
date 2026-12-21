@@ -25,14 +25,14 @@
 <main class="invitation bg-ivory px-6 py-24">
 	<div class="mx-auto flex max-w-md flex-col items-center text-center">
 		<p class="font-display text-lg text-ink/70">{wedding.names}</p>
-		<p class="mt-1 font-body text-[10px] font-medium tracking-[0.34em] text-gold-deep uppercase">
+		<p class="mt-1 font-body text-[0.625rem] font-medium tracking-[0.34em] text-gold-deep uppercase">
 			{wedding.dateShort}
 		</p>
 		<Ornament class="my-8" />
 
 		<RsvpFlow />
 
-		<p class="mt-12 font-body text-[11px] text-ink/50">
+		<p class="mt-12 font-body text-[0.6875rem] text-ink/50">
 			<a href="/" class="underline underline-offset-4">Back to the invitation</a>
 		</p>
 	</div>
