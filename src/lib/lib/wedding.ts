@@ -48,11 +48,12 @@ export const wedding = {
 	description:
 		'We are getting married on 9 February 2027! Join us as we celebrate our vows, love, and a new beginning. Check your invitation for your event details and to RSVP.',
 
-	/** The two keepsake photos, their label and alt text; see artwork/build-photos.mjs. */
+	/** The three keepsake photos, their label and alt text; see artwork/build-photos.mjs. */
 	photos: {
 		portraitLabel: 'With love',
 		portraitAlt: 'Lemuel and Michal smiling together in a flower garden',
-		interludeAlt: 'Lemuel and Michal sitting together among the flowers, smiling at the camera'
+		interludeAlt: 'Lemuel and Michal sitting together among the flowers, smiling at the camera',
+		gardenAlt: 'Lemuel and Michal standing close on a garden lawn, smiling at each other'
 	},
 
 	start,
