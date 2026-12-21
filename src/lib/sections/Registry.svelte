@@ -46,7 +46,7 @@
 				>
 					{#each wedding.gcash.details as detail}
 						<dt
-							class="text-right font-body text-[9px] font-medium tracking-[0.14em] text-ink/55 uppercase"
+							class="text-right font-body text-[0.5625rem] font-medium tracking-[0.14em] text-ink/55 uppercase"
 						>
 							{detail.label}
 						</dt>
