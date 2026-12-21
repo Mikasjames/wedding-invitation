@@ -89,6 +89,10 @@
 		`max-w-[52%]` permits the 52% that `sm:` sets and the 46% that `lg:` sets.
 		So this caps exactly the band it names and leaves every other width pixel
 		for pixel as it was.
+
+		Portrait tablets get a wider pair from the `portrait-tablet` variant (64%
+		and 50%), with matching `max-w-*` caps so the `min-[520px]` ceiling does not
+		hold them at their phone-era share while the root scale grows the content.
 	-->
 	<div
 		class="pointer-events-none absolute inset-0 z-0 will-change-[translate]"
@@ -100,13 +104,13 @@
 			src="/plants/plant_2.svg"
 			ratio={659 / 641}
 			from="top-right"
-			class="absolute -top-[10%] -right-[11%] w-[60%] min-[520px]:max-w-[52%] [--sprig-opacity:0.55] sm:-top-[9%] sm:-right-[10%] sm:w-[52%] sm:[--sprig-opacity:1] lg:-right-[8%] lg:w-[46%]"
+			class="absolute -top-[10%] -right-[11%] w-[60%] min-[520px]:max-w-[52%] [--sprig-opacity:0.55] sm:-top-[9%] sm:-right-[10%] sm:w-[52%] sm:[--sprig-opacity:1] lg:-right-[8%] lg:w-[46%] portrait-tablet:w-[64%] portrait-tablet:max-w-[64%]"
 		/>
 		<Sprig
 			src="/plants/plant_1.svg"
 			ratio={640 / 725}
 			from="bottom-left"
-			class="absolute -bottom-[7%] -left-[9%] w-[46%] min-[520px]:max-w-[40%] [--sprig-opacity:0.55] sm:-bottom-[7%] sm:-left-[8%] sm:w-[40%] sm:[--sprig-opacity:1] lg:w-[36%]"
+			class="absolute -bottom-[7%] -left-[9%] w-[46%] min-[520px]:max-w-[40%] [--sprig-opacity:0.55] sm:-bottom-[7%] sm:-left-[8%] sm:w-[40%] sm:[--sprig-opacity:1] lg:w-[36%] portrait-tablet:w-[50%] portrait-tablet:max-w-[50%]"
 		/>
 	</div>
 
