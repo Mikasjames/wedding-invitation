@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Responsive derivatives of the two keepsake photos.
+ * Responsive derivatives of the three keepsake photos.
  *
  * Sources live in artwork/photos/ and are never published: static/ is served
  * verbatim, and the 2048px originals would ride along beside their own
@@ -21,28 +21,41 @@ const here = import.meta.dirname;
 const sourceDir = join(here, 'photos');
 const outDir = join(here, '..', 'static', 'images', 'photos');
 
-/** Output basenames and their source files. */
-const PHOTOS = [
-	{ name: 'portrait', source: 'hero.jpg' },
-	{ name: 'interlude', source: 'candidate_1.jpg' }
-];
-
 /** Keep in step with ResponsivePhoto.svelte's default widths. */
 const WIDTHS = [480, 960, 1440, 2048];
+
+/**
+ * A 4:5 crop of a 3:2 source is 1092x1365. 1080 is just under that crop's
+ * native width; wider variants cannot add detail.
+ */
+const TALL_WIDTHS = [480, 720, 960, 1080];
+
+/** Output basenames, their source files, and optional crop/width overrides. */
+const PHOTOS = [
+	{ name: 'portrait', source: 'hero.jpg' },
+	{ name: 'interlude', source: 'candidate_1.jpg' },
+	{
+		// The third keepsake is shown as a centred 4:5 portrait, so only the
+		// visible crop is built (not a 3:2 set).
+		name: 'garden',
+		source: 'candidate_3.jpg',
+		crop: ['-gravity', 'center', '-crop', '1092x1365+0+0', '+repage'],
+		widths: TALL_WIDTHS
+	}
+];
 
 /**
  * Mobile shows the interlude as a 4:5 crop anchored to the right edge. Serving
  * the full 3:2 file there made object-cover scale it 1.875x while clipping half
  * of it away, so the browser requested a 960px file for a ~590 CSS px render.
- * These derivatives ship only the visible right-hand 4:5 region (1365 * 4/5 =
- * 1092 wide) at widths sized for the box itself. 1080 is just under the source
- * crop's native width; wider renders cannot add detail.
+ * These derivatives ship only the visible right-hand 4:5 region at widths sized
+ * for the box itself.
  */
 const TALL = {
 	name: 'interlude-tall',
 	source: 'candidate_1.jpg',
 	crop: ['-gravity', 'East', '-crop', '1092x1365+0+0', '+repage'],
-	widths: [480, 720, 960, 1080]
+	widths: TALL_WIDTHS
 };
 
 /**
@@ -80,10 +93,13 @@ function build(photo, width) {
 }
 
 for (const photo of PHOTOS) {
-	for (const width of WIDTHS) build(photo, width);
+	for (const width of photo.widths ?? WIDTHS) build(photo, width);
 }
 
 for (const width of TALL.widths) build(TALL, width);
 
-const files = (PHOTOS.length * WIDTHS.length + TALL.widths.length) * FORMATS.length;
+const files =
+	(PHOTOS.reduce((total, photo) => total + (photo.widths ?? WIDTHS).length, 0) +
+		TALL.widths.length) *
+	FORMATS.length;
 console.log(`wrote ${files} files to static/images/photos`);
