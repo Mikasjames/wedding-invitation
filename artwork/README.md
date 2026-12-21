@@ -41,11 +41,15 @@ static/images/gcash-qr.png   650x650, 57 modules + badge, 27 KB
 
 artwork/photos/hero.jpg                close-up portrait source, 2048x1365
 artwork/photos/candidate_1.jpg         wide interlude source, 2048x1365
+artwork/photos/candidate_3.jpg         garden keepsake source, 2048x1365
 artwork/photos/candidate_2.jpg         unused alternate, kept out of static/
   -> node artwork/build-photos.mjs     resize x 480/960/1440/2048 (+ 4:5 tall
-                                       interlude crop x 480/720/960/1080), strip EXIF
+                                       interlude crop x 480/720/960/1080;
+                                       garden centre 4:5 crop x 480/720/960/1080),
+                                       strip EXIF
 static/images/photos/{portrait,interlude}-{width}.{avif,webp,jpg}
 static/images/photos/interlude-tall-{width}.{avif,webp,jpg}
+static/images/photos/garden-{width}.{avif,webp,jpg}
   -> node artwork/build-og-image.mjs   photo + ivory type panel, 1200x630
 static/images/og.jpg           JPEG, ~98 KB
 ```
@@ -55,11 +59,13 @@ committed output byte for byte. Verified, not assumed.
 
 ## The photos
 
-The three 2048x1365 originals live in `artwork/photos/` so they are not
-published alongside their own derivatives. `build-photos.mjs` builds the two
-in use — `hero.jpg` as the framed portrait and `candidate_1.jpg` as the wide
-interlude — at 480 / 960 / 1440 / 2048 in AVIF, WebP and JPEG. Candidate 2 is
-kept as an alternate and deliberately not built.
+The four 2048x1365 originals live in `artwork/photos/` so they are not
+published alongside their own derivatives. `build-photos.mjs` builds the three
+in use — `hero.jpg` as the framed portrait, `candidate_1.jpg` as the wide
+interlude and `candidate_3.jpg` as the garden keepsake paired beside it — in
+AVIF, WebP and JPEG. The portrait and interlude ship at 480 / 960 / 1440 / 2048;
+the cropped sets are described below. Candidate 2 is kept as an alternate and
+deliberately not built.
 
 `ResponsivePhoto.svelte` renders the `<picture>` with those widths, so keep the
 two lists in step. The portrait is eager with `fetchpriority="low"` (ready when
@@ -75,6 +81,14 @@ region (1092x1365, east gravity) into `interlude-tall-{480,720,960,1080}` and
 `Interlude.svelte` serves that set below 640px via `<source media>`. 1080 is
 just under the crop's native width — wider variants cannot add detail. The
 desktop `sizes` stays honest because the tall box has the image's own aspect.
+
+`candidate_3.jpg` is an environmental portrait with the couple centred in only
+the middle of the frame, so the interlude's right-anchored crop would clip the
+woman. It ships as a **centre 4:5 crop at every viewport** (1092x1365, also
+480/720/960/1080) and has no 3:2 set. From `lg` up, `Interlude.svelte` pairs it
+beside the wide interlude at matching height, filling the wider container; below
+`lg` the two stack and the garden portrait is centred. `ResponsivePhoto` reserves
+its 1092x1365 proportions.
 
 `build-og-image.mjs` crops `hero.jpg` into the 1200x630 share card, sets the
 names/date/city from `wedding.ts`, and writes `static/images/og.jpg`. It

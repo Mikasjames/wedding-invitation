@@ -201,7 +201,7 @@ wording, and a guest must never be able to change what an invitation says.
 All copy and content live in `src/lib/lib/wedding.ts` — names, date, venue, story, events, dress code, RSVP details, and the GCash gift QR details. Replace the placeholders there.
 
 - RSVP contact: `wedding.rsvp.contact` and `wedding.rsvp.contactEmail` are what a guest is shown when their code does not work, which will happen. They are still placeholders.
-- Photo derivatives: replace `artwork/photos/hero.jpg` (portrait) or `artwork/photos/candidate_1.jpg` (interlude), then run `node artwork/build-photos.mjs` → `static/images/photos/`. Keep the widths in step with `ResponsivePhoto.svelte`.
+- Photo derivatives: replace `artwork/photos/hero.jpg` (portrait), `artwork/photos/candidate_1.jpg` (interlude) or `artwork/photos/candidate_3.jpg` (garden keepsake), then run `node artwork/build-photos.mjs` → `static/images/photos/`. Keep the widths in step with `ResponsivePhoto.svelte`.
 - OG share image: `node artwork/build-og-image.mjs` regenerates `static/images/og.jpg` (requires ImageMagick and `woff2_decompress`).
 - Favicon: `artwork/favicon.svg` is the source; `node artwork/build-favicon.mjs` regenerates `static/favicon.svg`, `static/favicon.ico` and `static/apple-touch-icon.png` (linked once from `src/app.html`).
 - GCash QR: replace `artwork/gcash-qr-source.jpg` and run `node artwork/build-gcash-qr.mjs` — see `artwork/README.md`.
