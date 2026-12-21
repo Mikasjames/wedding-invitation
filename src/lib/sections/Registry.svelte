@@ -10,7 +10,7 @@
 
 	<div class="relative z-10 mx-auto flex max-w-md flex-col items-center text-center">
 		<div use:scrollReveal>
-			<p class="font-body text-[10px] font-medium tracking-[0.34em] text-gold-deep uppercase">
+			<p class="font-body text-[0.625rem] font-medium tracking-[0.34em] text-gold-deep uppercase">
 				Gifts
 			</p>
 			<Ornament class="my-6" reveal />
@@ -38,11 +38,11 @@
 				class="h-[195px] w-[195px] sm:h-[260px] sm:w-[260px]"
 			/>
 			<figcaption class="mt-5 flex flex-col items-center">
-				<p class="font-body text-[10px] font-medium tracking-[0.34em] text-gold-deep uppercase">
+				<p class="font-body text-[0.625rem] font-medium tracking-[0.34em] text-gold-deep uppercase">
 					{wedding.gcash.label}
 				</p>
 				<dl
-					class="mt-4 grid grid-cols-[auto_auto] items-baseline gap-x-3 gap-y-1.5 font-display text-[13px]"
+					class="mt-4 grid grid-cols-[auto_auto] items-baseline gap-x-3 gap-y-1.5 font-display text-[0.8125rem]"
 				>
 					{#each wedding.gcash.details as detail}
 						<dt
