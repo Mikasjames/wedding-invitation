@@ -52,16 +52,23 @@
 	<link rel="preload" as="image" href="/seal.svg" fetchpriority="high" />
 </svelte:head>
 
-<Reveal {kind} monogram={wedding.monogram} hint="">
-	<Hero />
-	<Portrait />
-	<Events {flow} />
-	<Interlude />
-	<Attire />
-	<Rsvp {flow} />
-	<Registry />
-	<Footer />
-</Reveal>
+<!--
+	The invitation hook scopes app.css's portrait-tablet root scale; the
+	standalone /rsvp/ page carries the same class. The grain stays outside it
+	because it is a fixed, size-independent texture.
+-->
+<div class="invitation">
+	<Reveal {kind} monogram={wedding.monogram} hint="">
+		<Hero />
+		<Portrait />
+		<Events {flow} />
+		<Interlude />
+		<Attire />
+		<Rsvp {flow} />
+		<Registry />
+		<Footer />
+	</Reveal>
+</div>
 
 <!-- A single static grain layer, above the invitation but below the envelope
      and the music toggle, so the whole page reads as cardstock rather than a
