@@ -6,11 +6,16 @@
 		name: string;
 		alt: string;
 		sizes: string;
+		/** Available derivative widths; defaults to ResponsivePhoto's 3:2 set. */
+		widths?: number[];
 		/** Full class string for the <img>; callers own the crop/aspect ratio. */
 		imgClass: string;
 		/** Optional mobile-only derivative (see ResponsivePhoto). */
 		mobileName?: string;
 		mobileSizes?: string;
+		/** Intrinsic dimensions of the photo set (defaults to 2048x1365). */
+		width?: number;
+		height?: number;
 		loading?: 'eager' | 'lazy';
 		fetchpriority?: 'high' | 'low' | 'auto';
 		class?: string;
@@ -21,9 +26,12 @@
 		name,
 		alt,
 		sizes,
+		widths,
 		imgClass,
 		mobileName,
 		mobileSizes,
+		width,
+		height,
 		loading = 'lazy',
 		fetchpriority = 'auto',
 		class: className = '',
@@ -37,8 +45,11 @@
 			{name}
 			{alt}
 			{sizes}
+			{widths}
 			{mobileName}
 			{mobileSizes}
+			{width}
+			{height}
 			{loading}
 			{fetchpriority}
 			class={imgClass}
