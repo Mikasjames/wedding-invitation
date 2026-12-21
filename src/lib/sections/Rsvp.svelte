@@ -37,7 +37,7 @@
 	></div>
 
 	<div class="relative z-10 mx-auto flex max-w-md flex-col items-center text-center">
-		<p class="font-body text-[10px] font-medium tracking-[0.34em] text-gold-deep uppercase">
+		<p class="font-body text-[0.625rem] font-medium tracking-[0.34em] text-gold-deep uppercase">
 			Kindly respond
 		</p>
 		<Ornament class="my-6" reveal />
