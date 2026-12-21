@@ -352,7 +352,8 @@
 		--env-h: 640px;
 		--perspective: 1400px;
 
-		--column: min(86vw, 60svh, 460px);
+		/* rem so the portrait-tablet root scale also grows the envelope. */
+		--column: min(86vw, 60svh, 28.75rem);
 		transition:
 			opacity var(--leave-duration, 520ms) var(--ease-luxury, cubic-bezier(0.22, 1, 0.36, 1)),
 			transform var(--leave-duration, 520ms) var(--ease-luxury, cubic-bezier(0.22, 1, 0.36, 1));
@@ -418,7 +419,7 @@
 		aspect-ratio: var(--shape);
 		border-radius: var(--radius);
 		/* Shared by the seal and its celebration so the burst stays anchored. */
-		--seal-w: clamp(88px, 24%, 128px);
+		--seal-w: clamp(5.5rem, 24%, 8rem);
 	}
 
 	.env-back {
