@@ -1,6 +1,6 @@
 <script lang="ts">
 	interface Props {
-		/** Basename under /images/photos/ — `portrait` or `interlude`. */
+		/** Basename under /images/photos/ — `portrait`, `interlude` or `garden`. */
 		name: string;
 		alt: string;
 		sizes: string;
@@ -13,6 +13,9 @@
 		mobileName?: string;
 		mobileSizes?: string;
 		mobileWidths?: number[];
+		/** Intrinsic dimensions of the full (or only) set, for layout reserve. */
+		width?: number;
+		height?: number;
 		loading?: 'eager' | 'lazy';
 		fetchpriority?: 'high' | 'low' | 'auto';
 		class?: string;
@@ -26,6 +29,8 @@
 		mobileName,
 		mobileSizes = '',
 		mobileWidths = [480, 720, 960, 1080],
+		width = 2048,
+		height = 1365,
 		loading = 'lazy',
 		fetchpriority = 'auto',
 		class: className = ''
@@ -65,8 +70,8 @@
 		srcset={srcset(name, widths, 'jpg')}
 		{sizes}
 		{alt}
-		width="2048"
-		height="1365"
+		{width}
+		{height}
 		{loading}
 		{fetchpriority}
 		decoding="async"
