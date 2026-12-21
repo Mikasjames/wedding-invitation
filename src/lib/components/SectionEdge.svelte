@@ -21,14 +21,15 @@
 		inset-inline: 0;
 		top: 0;
 		z-index: 5;
-		height: 11px;
+		/* rem so the portrait-tablet root scale enlarges the scallop too. */
+		height: 0.6875rem;
 		pointer-events: none;
 		background-image: radial-gradient(
 			circle at 50% 100%,
-			transparent 0 7px,
-			var(--edge-color) 7.5px
+			transparent 0 0.4375rem,
+			var(--edge-color) 0.46875rem
 		);
-		background-size: 21px 11px;
+		background-size: 1.3125rem 0.6875rem;
 		background-repeat: repeat-x;
 	}
 </style>
