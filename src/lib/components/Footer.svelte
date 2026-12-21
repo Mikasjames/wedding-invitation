@@ -43,7 +43,7 @@
 
 		<Ornament class="my-7" tone="ivory" />
 
-		<p class="font-body text-[10px] font-medium tracking-[0.34em] text-champagne/75 uppercase">
+		<p class="font-body text-[0.625rem] font-medium tracking-[0.34em] text-champagne/75 uppercase">
 			{wedding.dateShort} · {wedding.city}
 		</p>
 	</div>
