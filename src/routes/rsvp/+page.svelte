@@ -22,7 +22,7 @@
 	to land on from a search result. The invitation at `/` stays indexable.
 -->
 
-<main class="bg-ivory px-6 py-24">
+<main class="invitation bg-ivory px-6 py-24">
 	<div class="mx-auto flex max-w-md flex-col items-center text-center">
 		<p class="font-display text-lg text-ink/70">{wedding.names}</p>
 		<p class="mt-1 font-body text-[10px] font-medium tracking-[0.34em] text-gold-deep uppercase">
