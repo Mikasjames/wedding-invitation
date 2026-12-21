@@ -126,6 +126,21 @@
 		scroll-padding-top: 1.5rem;
 	}
 
+	/*
+		Portrait tablets sit between the phone layout and the full desktop one:
+		wide enough for more than a phone's reading measure, but without the
+		landscape room that the desktop breakpoints assume. Scaling the root on
+		guest-facing pages only (`.invitation`) grows every rem-based size, measure
+		and spacing together, while leaving /admin, /fonts, phones, landscape
+		tablets and desktops untouched. 44rem (704px) starts below the iPad mini's
+		744px portrait width; 68rem (1088px) covers the 13-inch iPad Pro at 1032px.
+	*/
+	@media (min-width: 44rem) and (max-width: 68rem) and (orientation: portrait) {
+		html:has(.invitation) {
+			font-size: 125%;
+		}
+	}
+
 	body {
 		background-color: var(--color-ivory);
 		color: var(--color-ink);
