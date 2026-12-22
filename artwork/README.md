@@ -62,7 +62,7 @@ committed output byte for byte. Verified, not assumed.
 The four 2048x1365 originals live in `artwork/photos/` so they are not
 published alongside their own derivatives. `build-photos.mjs` builds the three
 in use — `hero.jpg` as the framed portrait, `candidate_1.jpg` as the wide
-interlude and `candidate_3.jpg` as the garden keepsake paired beside it — in
+interlude and `candidate_3.jpg` as the garden keepsake in its own section — in
 AVIF, WebP and JPEG. The portrait and interlude ship at 480 / 960 / 1440 / 2048;
 the cropped sets are described below. Candidate 2 is kept as an alternate and
 deliberately not built.
@@ -85,9 +85,8 @@ desktop `sizes` stays honest because the tall box has the image's own aspect.
 `candidate_3.jpg` is an environmental portrait with the couple centred in only
 the middle of the frame, so the interlude's right-anchored crop would clip the
 woman. It ships as a **centre 4:5 crop at every viewport** (1092x1365, also
-480/720/960/1080) and has no 3:2 set. From `lg` up, `Interlude.svelte` pairs it
-beside the wide interlude at matching height, filling the wider container; below
-`lg` the two stack and the garden portrait is centred. `ResponsivePhoto` reserves
+480/720/960/1080) and has no 3:2 set. `Garden.svelte` shows it as a centred
+keepsake in its own section between Attire and Rsvp. `ResponsivePhoto` reserves
 its 1092x1365 proportions.
 
 `build-og-image.mjs` crops `hero.jpg` into the 1200x630 share card, sets the
