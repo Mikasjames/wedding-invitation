@@ -7,6 +7,7 @@
 	import Events from '$lib/sections/Events.svelte';
 	import Interlude from '$lib/sections/Interlude.svelte';
 	import Attire from '$lib/sections/Attire.svelte';
+	import Garden from '$lib/sections/Garden.svelte';
 	import Rsvp from '$lib/sections/Rsvp.svelte';
 	import Registry from '$lib/sections/Registry.svelte';
 	import Footer from './Footer.svelte';
@@ -64,6 +65,7 @@
 		<Events {flow} />
 		<Interlude />
 		<Attire />
+		<Garden />
 		<Rsvp {flow} />
 		<Registry />
 		<Footer />

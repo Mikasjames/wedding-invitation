@@ -22,7 +22,7 @@
 </script>
 
 <section class="relative overflow-hidden bg-champagne/30 px-6 py-24" use:scrollReveal>
-	<SectionEdge color="#dfd7d3" />
+	<SectionEdge color="#e3d9d3" />
 
 	<!--
 		The response card's lace. Kept to a single, very faint field here rather
