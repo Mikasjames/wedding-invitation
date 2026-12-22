@@ -7,12 +7,12 @@
 
 <!--
 	The garden keepsake, now its own quiet beat between Attire and Rsvp rather
-	than the second half of the Interlude diptych. A centred 4:5 portrait on the
-	same powder wash as Portrait, with the scalloped edge taking Attire's paper
-	colour. The photo is built as a centre crop, so it needs no separate mobile
-	derivative.
+	than the second half of the Interlude diptych. A centred 4:5 portrait on a
+	light champagne wash that bridges the cool Attire band into the warmer Rsvp,
+	with the scalloped edge taking Attire's paper colour. The photo is built as a
+	centre crop, so it needs no separate mobile derivative.
 -->
-<section class="relative overflow-hidden bg-powder/20 px-6 py-24">
+<section class="relative overflow-hidden bg-champagne/20 px-6 py-24">
 	<SectionEdge color="#dfd7d3" />
 
 	<div
