@@ -72,60 +72,57 @@ test.describe('mobile keepsake', () => {
 	});
 });
 
-test.describe('desktop diptych', () => {
+test.describe('separated keepsakes', () => {
 	test.use({ viewport: { width: 1280, height: 900 } });
 
-	test('the interlude and garden photos sit side by side at matching height', async ({ page }) => {
+	test('the garden keepsake sits in its own section between Attire and Rsvp', async ({ page }) => {
 		await openInvitation(page, '/');
 
-		const interlude = page.getByRole('img', { name: wedding.photos.interludeAlt, exact: true });
 		const garden = page.getByRole('img', { name: wedding.photos.gardenAlt, exact: true });
-		await interlude.scrollIntoViewIfNeeded();
-
-		const boxes = () =>
-			page.evaluate(
-				({ interludeAlt, gardenAlt }) => {
-					const rect = (alt: string) => {
-						const img = [...document.images].find((image) => image.alt === alt);
-						if (!img) return null;
-						const r = img.getBoundingClientRect();
-						return { left: r.left, right: r.right, top: r.top, height: r.height };
-					};
-					return { wide: rect(interludeAlt), tall: rect(gardenAlt) };
-				},
-				{ interludeAlt: wedding.photos.interludeAlt, gardenAlt: wedding.photos.gardenAlt }
-			);
-
-		// Wait for the scroll reveal's scale/up transitions to settle before
-		// measuring the rendered boxes.
+		await garden.scrollIntoViewIfNeeded();
 		await expect
-			.poll(async () => {
-				const current = await boxes();
-				return current.wide && current.tall
-					? Math.abs(current.wide.height - current.tall.height)
-					: Infinity;
-			})
-			.toBeLessThan(1.5);
+			.poll(
+				() =>
+					garden.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0),
+				{ message: 'garden should load', timeout: 10_000 }
+			)
+			.toBe(true);
 
-		const { wide, tall } = await boxes();
-		expect(wide).not.toBeNull();
-		expect(tall).not.toBeNull();
-		if (!wide || !tall) return;
+		const placement = await page.evaluate(
+			({ interludeAlt, gardenAlt }) => {
+				const find = (alt: string) =>
+					[...document.images].find((img) => img.alt === alt) ?? null;
+				const interlude = find(interludeAlt);
+				const garden = find(gardenAlt);
+				if (!interlude || !garden) return null;
 
-		expect(Math.abs(wide.height - tall.height)).toBeLessThan(1.5);
-		expect(Math.abs(wide.top - tall.top)).toBeLessThan(1.5);
-		expect(tall.left).toBeGreaterThan(wide.right);
+				const interludeSection = interlude.closest('section');
+				const gardenSection = garden.closest('section');
+				if (!interludeSection || !gardenSection) return null;
 
-		// The pair fills the wider desktop row rather than leaving half empty.
-		const sectionWidth = await interlude.evaluate(
-			(img) => img.closest('section')!.getBoundingClientRect().width
+				const sections = [...document.querySelectorAll('.invitation section')];
+				const index = sections.indexOf(gardenSection);
+				const rect = garden.getBoundingClientRect();
+
+				return {
+					sameSection: interludeSection === gardenSection,
+					previous: sections[index - 1]?.textContent ?? '',
+					next: sections[index + 1]?.textContent ?? '',
+					naturalRatio: garden.naturalWidth / garden.naturalHeight,
+					renderedRatio: rect.width / rect.height
+				};
+			},
+			{ interludeAlt: wedding.photos.interludeAlt, gardenAlt: wedding.photos.gardenAlt }
 		);
-		expect(tall.right - wide.left).toBeGreaterThan(sectionWidth * 0.85);
 
-		const gardenLoaded = await garden.evaluate(
-			(img: HTMLImageElement) => img.complete && img.naturalWidth > 0
-		);
-		expect(gardenLoaded).toBe(true);
+		expect(placement).not.toBeNull();
+		if (!placement) return;
+
+		expect(placement.sameSection, 'interlude and garden use separate sections').toBe(false);
+		expect(placement.previous).toContain('Dress Code');
+		expect(placement.next).toContain('Kindly respond');
+		expect(placement.naturalRatio).toBeCloseTo(0.8, 2);
+		expect(placement.renderedRatio).toBeCloseTo(0.8, 2);
 	});
 });
 
