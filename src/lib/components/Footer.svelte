@@ -21,15 +21,19 @@
 		The plant artwork is a flat grey fill, which all but vanishes on the dark
 		stock. Masking the shape and painting champagne through it keeps the
 		linework but gives it enough warmth to read at a glance.
+
+		Portrait tablets scale the root to 125%, so the rem caps grow with the
+		content; the `portrait-tablet` width and cap bumps grow the botanicals to
+		match the taller viewport.
 	-->
 	<div
-		class="footer-plant -bottom-10 -left-8 w-[78%] max-w-[26rem] opacity-[0.28] will-change-[translate] sm:w-[64%]"
+		class="footer-plant -bottom-10 -left-8 w-[78%] max-w-[26rem] opacity-[0.28] will-change-[translate] sm:w-[64%] portrait-tablet:w-[80%] portrait-tablet:max-w-[30rem]"
 		style="--plant: url('/plants/plant_3.svg'); --ratio: 745 / 647"
 		use:parallax={{ speed: 90, max: 90 }}
 		aria-hidden="true"
 	></div>
 	<div
-		class="footer-plant -top-12 -right-8 hidden w-[54%] max-w-[20rem] -scale-x-100 opacity-[0.2] will-change-[translate] sm:block"
+		class="footer-plant -top-12 -right-8 hidden w-[54%] max-w-[20rem] -scale-x-100 opacity-[0.2] will-change-[translate] portrait-tablet:w-[68%] portrait-tablet:max-w-[25rem] sm:block"
 		style="--plant: url('/plants/plant_1.svg'); --ratio: 640 / 725"
 		use:parallax={{ speed: 55, max: 60 }}
 		aria-hidden="true"
@@ -43,7 +47,7 @@
 
 		<Ornament class="my-7" tone="ivory" />
 
-		<p class="font-body text-[10px] font-medium tracking-[0.34em] text-champagne/75 uppercase">
+		<p class="font-body text-[0.625rem] font-medium tracking-[0.34em] text-champagne/75 uppercase">
 			{wedding.dateShort} · {wedding.city}
 		</p>
 	</div>

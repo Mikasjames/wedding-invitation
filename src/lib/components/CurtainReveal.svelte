@@ -290,7 +290,7 @@
 				</div>
 
 				<p
-					class="mt-8 font-body text-[10px] font-medium tracking-[0.3em] text-champagne
+					class="mt-8 font-body text-[0.625rem] font-medium tracking-[0.3em] text-champagne
 					       uppercase animate-breathe transition-opacity duration-500 ease-luxury
 					       {breaking ? 'opacity-0' : 'opacity-100'}"
 				>

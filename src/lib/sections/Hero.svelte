@@ -89,6 +89,10 @@
 		`max-w-[52%]` permits the 52% that `sm:` sets and the 46% that `lg:` sets.
 		So this caps exactly the band it names and leaves every other width pixel
 		for pixel as it was.
+
+		Portrait tablets get a wider pair from the `portrait-tablet` variant (64%
+		and 50%), with matching `max-w-*` caps so the `min-[520px]` ceiling does not
+		hold them at their phone-era share while the root scale grows the content.
 	-->
 	<div
 		class="pointer-events-none absolute inset-0 z-0 will-change-[translate]"
@@ -100,18 +104,18 @@
 			src="/plants/plant_2.svg"
 			ratio={659 / 641}
 			from="top-right"
-			class="absolute -top-[10%] -right-[11%] w-[60%] min-[520px]:max-w-[52%] [--sprig-opacity:0.55] sm:-top-[9%] sm:-right-[10%] sm:w-[52%] sm:[--sprig-opacity:1] lg:-right-[8%] lg:w-[46%]"
+			class="absolute -top-[10%] -right-[11%] w-[60%] min-[520px]:max-w-[52%] [--sprig-opacity:0.55] sm:-top-[9%] sm:-right-[10%] sm:w-[52%] sm:[--sprig-opacity:1] lg:-right-[8%] lg:w-[46%] portrait-tablet:w-[64%] portrait-tablet:max-w-[64%]"
 		/>
 		<Sprig
 			src="/plants/plant_1.svg"
 			ratio={640 / 725}
 			from="bottom-left"
-			class="absolute -bottom-[7%] -left-[9%] w-[46%] min-[520px]:max-w-[40%] [--sprig-opacity:0.55] sm:-bottom-[7%] sm:-left-[8%] sm:w-[40%] sm:[--sprig-opacity:1] lg:w-[36%]"
+			class="absolute -bottom-[7%] -left-[9%] w-[46%] min-[520px]:max-w-[40%] [--sprig-opacity:0.55] sm:-bottom-[7%] sm:-left-[8%] sm:w-[40%] sm:[--sprig-opacity:1] lg:w-[36%] portrait-tablet:w-[50%] portrait-tablet:max-w-[50%]"
 		/>
 	</div>
 
 	<div class="relative z-10 flex max-w-md flex-col items-center text-center" data-hero-type>
-		<p class="font-body text-[10px] font-medium tracking-[0.34em] text-gold-deep uppercase">
+		<p class="font-body text-[0.625rem] font-medium tracking-[0.34em] text-gold-deep uppercase">
 			Save the date
 		</p>
 
@@ -134,7 +138,7 @@
 		<p class="font-display text-xl tracking-[0.06em] text-bronze sm:text-2xl">
 			{wedding.dateLabel}
 		</p>
-		<p class="mt-3 font-body text-[11px] font-medium tracking-[0.28em] text-bronze uppercase">
+		<p class="mt-3 font-body text-[0.6875rem] font-medium tracking-[0.28em] text-bronze uppercase">
 			{wedding.city}
 		</p>
 		{#if now > 0}
@@ -149,7 +153,7 @@
 					so a test or a screen reader never has to pick a breakpoint.
 				-->
 				<p
-					class="mt-8 hidden font-body text-[11px] font-medium tracking-[0.28em] text-gold-deep uppercase lg:block"
+					class="mt-8 hidden font-body text-[0.6875rem] font-medium tracking-[0.28em] text-gold-deep uppercase lg:block"
 					role="timer"
 				>
 					{#each units as unit, i (unit.label)}
@@ -175,7 +179,7 @@
 							>
 								{unit.value}
 							</span>
-							<span class="mt-2.5 font-body text-[9px] font-medium tracking-[0.28em] text-bronze uppercase">
+							<span class="mt-2.5 font-body text-[0.5625rem] font-medium tracking-[0.28em] text-bronze uppercase">
 								{unit.label}
 							</span>
 						</div>

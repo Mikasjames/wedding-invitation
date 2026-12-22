@@ -36,7 +36,7 @@
 </script>
 
 <div class="flex flex-col items-center gap-3 {className}" data-add-to-calendar>
-	<p class="font-body text-[10px] font-medium tracking-[0.3em] text-gold-deep uppercase">
+	<p class="font-body text-[0.625rem] font-medium tracking-[0.3em] text-gold-deep uppercase">
 		Add to calendar
 	</p>
 	<div class="flex flex-wrap items-center justify-center gap-3">
@@ -44,14 +44,14 @@
 			href={googleUrl}
 			target="_blank"
 			rel="noopener noreferrer"
-			class="rounded-full border border-gold/30 bg-ivory/70 px-5 py-2.5 font-body text-[10px] font-medium tracking-[0.2em] text-gold-deep uppercase transition hover:border-gold/50 hover:bg-ivory focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-deep"
+			class="rounded-full border border-gold/30 bg-ivory/70 px-5 py-2.5 font-body text-[0.625rem] font-medium tracking-[0.2em] text-gold-deep uppercase transition hover:border-gold/50 hover:bg-ivory focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-deep"
 		>
 			Google Calendar
 		</a>
 		<button
 			type="button"
 			onclick={downloadIcs}
-			class="rounded-full border border-gold/30 bg-ivory/70 px-5 py-2.5 font-body text-[10px] font-medium tracking-[0.2em] text-gold-deep uppercase transition hover:border-gold/50 hover:bg-ivory focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-deep"
+			class="rounded-full border border-gold/30 bg-ivory/70 px-5 py-2.5 font-body text-[0.625rem] font-medium tracking-[0.2em] text-gold-deep uppercase transition hover:border-gold/50 hover:bg-ivory focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-deep"
 		>
 			Apple / Outlook (.ics)
 		</button>

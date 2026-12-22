@@ -13,6 +13,13 @@
  */
 @import '@fontsource/pinyon-script/latin-400.css';
 
+/*
+	Portrait tablets: the same band where the root scales to 125% in `@layer
+	base` below. Components can use it to tune things that are sized in
+	viewport-relative units (like the botanicals) rather than rem.
+*/
+@custom-variant portrait-tablet (@media (min-width: 44rem) and (max-width: 68rem) and (orientation: portrait));
+
 @theme {
 	--font-display: 'Cormorant Garamond Variable', ui-serif, Georgia, serif;
 	--font-body: 'Montserrat Variable', ui-sans-serif, system-ui, sans-serif;
@@ -124,6 +131,21 @@
 		-webkit-text-size-adjust: 100%;
 		scroll-behavior: smooth;
 		scroll-padding-top: 1.5rem;
+	}
+
+	/*
+		Portrait tablets sit between the phone layout and the full desktop one:
+		wide enough for more than a phone's reading measure, but without the
+		landscape room that the desktop breakpoints assume. Scaling the root on
+		guest-facing pages only (`.invitation`) grows every rem-based size, measure
+		and spacing together, while leaving /admin, /fonts, phones, landscape
+		tablets and desktops untouched. 44rem (704px) starts below the iPad mini's
+		744px portrait width; 68rem (1088px) covers the 13-inch iPad Pro at 1032px.
+	*/
+	@media (min-width: 44rem) and (max-width: 68rem) and (orientation: portrait) {
+		html:has(.invitation) {
+			font-size: 125%;
+		}
 	}
 
 	body {

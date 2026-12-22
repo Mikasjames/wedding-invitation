@@ -20,7 +20,7 @@
 		class="relative z-10 mx-auto flex w-full max-w-md flex-col items-center text-center"
 		use:scrollReveal={{ variant: 'up' }}
 	>
-		<p class="font-body text-[10px] font-medium tracking-[0.34em] text-gold-deep uppercase">
+		<p class="font-body text-[0.625rem] font-medium tracking-[0.34em] text-gold-deep uppercase">
 			{wedding.photos.portraitLabel}
 		</p>
 		<Ornament class="my-6" reveal />
@@ -28,7 +28,7 @@
 		<PhotoFrame
 			name="portrait"
 			alt={wedding.photos.portraitAlt}
-			sizes="(min-width: 500px) 424px, calc(100vw - 4.5rem)"
+			sizes="(min-width: 44rem) and (max-width: 68rem) and (orientation: portrait) 528px, (min-width: 500px) 424px, calc(100vw - 4.5rem)"
 			imgClass="aspect-[3/2] w-full object-cover"
 			loading="eager"
 			fetchpriority="low"

@@ -10,7 +10,7 @@
 
 	<div class="relative z-10 mx-auto flex max-w-md flex-col items-center text-center">
 		<div use:scrollReveal>
-			<p class="font-body text-[10px] font-medium tracking-[0.34em] text-gold-deep uppercase">
+			<p class="font-body text-[0.625rem] font-medium tracking-[0.34em] text-gold-deep uppercase">
 				Dress Code
 			</p>
 			<Ornament class="my-6" reveal />
@@ -41,7 +41,7 @@
 							class="absolute inset-0 rounded-xl bg-gradient-to-br from-white/25 via-transparent to-ink/10"
 						></span>
 					</span>
-					<span class="font-body text-[10px] font-medium tracking-[0.16em] text-bronze uppercase">
+					<span class="font-body text-[0.625rem] font-medium tracking-[0.16em] text-bronze uppercase">
 						{colour.name}
 					</span>
 				</li>

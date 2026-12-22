@@ -40,7 +40,7 @@
 
 	<div class="relative z-10 mx-auto flex max-w-3xl flex-col items-center text-center">
 		<div class="flex flex-col items-center" use:scrollReveal>
-			<p class="font-body text-[10px] font-medium tracking-[0.34em] text-gold-deep uppercase">
+			<p class="font-body text-[0.625rem] font-medium tracking-[0.34em] text-gold-deep uppercase">
 				{isResolving ? 'The Day' : isZoom ? 'Join Online' : 'The Day'}
 			</p>
 			<MonogramMedallion class="my-6 h-20 w-20 text-lg" />
@@ -55,11 +55,11 @@
 				<h3 class="font-display text-2xl text-ink">{wedding.zoom.title}</h3>
 				<p class="mt-3 font-display text-lg text-ink/70">{wedding.zoom.description}</p>
 				<p
-					class="mt-6 inline-block rounded-full border border-gold/30 bg-ivory/70 px-5 py-3 font-body text-[11px] font-medium tracking-[0.16em] text-gold-deep uppercase"
+					class="mt-6 inline-block rounded-full border border-gold/30 bg-ivory/70 px-5 py-3 font-body text-[0.6875rem] font-medium tracking-[0.16em] text-gold-deep uppercase"
 				>
 					{wedding.zoom.note}
 				</p>
-				<p class="mt-6 font-body text-[11px] leading-relaxed text-ink/50">
+				<p class="mt-6 font-body text-[0.6875rem] leading-relaxed text-ink/50">
 					{wedding.dateLabel} · {wedding.city} ({wedding.timeZoneLabel})
 				</p>
 				<AddToCalendar class="mt-8" mode="zoom" {invitationUrl} />
@@ -89,12 +89,12 @@
 							>
 								<h3 class="font-display text-2xl text-ink">{event.name}</h3>
 								<p
-									class="mt-1 font-body text-[11px] font-medium tracking-[0.28em] text-gold-deep uppercase"
+									class="mt-1 font-body text-[0.6875rem] font-medium tracking-[0.28em] text-gold-deep uppercase"
 								>
 									{event.time} {wedding.timeZoneLabel} · {event.venue}
 								</p>
 								{#if 'address' in event && event.address}
-									<p class="mt-2 font-body text-[11px] leading-relaxed text-ink/60">
+									<p class="mt-2 font-body text-[0.6875rem] leading-relaxed text-ink/60">
 										{event.address}
 									</p>
 								{/if}
@@ -106,7 +106,7 @@
 										href={mapUrl(event.map)}
 										target="_blank"
 										rel="noopener noreferrer"
-										class="mt-4 inline-flex items-center gap-2 rounded-full border border-gold/30 px-4 py-2 font-body text-[10px] font-medium tracking-[0.2em] text-gold-deep uppercase transition hover:bg-ivory/70"
+										class="mt-4 inline-flex items-center gap-2 rounded-full border border-gold/30 px-4 py-2 font-body text-[0.625rem] font-medium tracking-[0.2em] text-gold-deep uppercase transition hover:bg-ivory/70"
 									>
 										<span aria-hidden="true">↗</span>
 										Open in Google Maps

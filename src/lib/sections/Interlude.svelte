@@ -35,7 +35,7 @@
 			<PhotoFrame
 				name="garden"
 				alt={wedding.photos.gardenAlt}
-				sizes="(min-width: 1024px) 420px, (min-width: 500px) 424px, calc(100vw - 4.5rem)"
+				sizes="(min-width: 1024px) 420px, (min-width: 44rem) and (max-width: 68rem) and (orientation: portrait) 528px, (min-width: 500px) 424px, calc(100vw - 4.5rem)"
 				widths={[480, 720, 960, 1080]}
 				width={1092}
 				height={1365}

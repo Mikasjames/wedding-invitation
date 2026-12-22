@@ -263,7 +263,7 @@
 
 					<div class="letter" aria-hidden="true">
 						<p
-							class="font-body text-[9px] font-medium tracking-[0.34em] text-gold-deep uppercase sm:text-[10px]"
+							class="font-body text-[0.5625rem] font-medium tracking-[0.34em] text-gold-deep uppercase sm:text-[0.625rem]"
 						>
 							{monogram}
 						</p>
@@ -274,7 +274,7 @@
 						</p>
 						<Ornament class="my-3 scale-90 sm:my-4" />
 						<p
-							class="font-body text-[9px] font-medium tracking-[0.26em] text-ink/60 uppercase sm:text-[10px]"
+							class="font-body text-[0.5625rem] font-medium tracking-[0.26em] text-ink/60 uppercase sm:text-[0.625rem]"
 						>
 							{wedding.dateLabel}
 						</p>
@@ -326,7 +326,7 @@
 			{/if}
 
 			<p
-				class="hint absolute bottom-[7%] left-1/2 z-10 -translate-x-1/2 font-body text-[10px] font-medium
+				class="hint absolute bottom-[7%] left-1/2 z-10 -translate-x-1/2 font-body text-[0.625rem] font-medium
 				       tracking-[0.3em] whitespace-nowrap text-gold-deep uppercase animate-breathe
 				       transition-opacity duration-500 ease-luxury
 				       {breaking ? 'opacity-0' : 'opacity-100'}"
@@ -352,7 +352,8 @@
 		--env-h: 640px;
 		--perspective: 1400px;
 
-		--column: min(86vw, 60svh, 460px);
+		/* rem so the portrait-tablet root scale also grows the envelope. */
+		--column: min(86vw, 60svh, 28.75rem);
 		transition:
 			opacity var(--leave-duration, 520ms) var(--ease-luxury, cubic-bezier(0.22, 1, 0.36, 1)),
 			transform var(--leave-duration, 520ms) var(--ease-luxury, cubic-bezier(0.22, 1, 0.36, 1));
@@ -418,7 +419,7 @@
 		aspect-ratio: var(--shape);
 		border-radius: var(--radius);
 		/* Shared by the seal and its celebration so the burst stays anchored. */
-		--seal-w: clamp(88px, 24%, 128px);
+		--seal-w: clamp(5.5rem, 24%, 8rem);
 	}
 
 	.env-back {

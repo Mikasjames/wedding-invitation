@@ -10,7 +10,7 @@
 
 	<div class="relative z-10 mx-auto flex max-w-md flex-col items-center text-center">
 		<div use:scrollReveal>
-			<p class="font-body text-[10px] font-medium tracking-[0.34em] text-gold-deep uppercase">
+			<p class="font-body text-[0.625rem] font-medium tracking-[0.34em] text-gold-deep uppercase">
 				Gifts
 			</p>
 			<Ornament class="my-6" reveal />
@@ -35,18 +35,18 @@
 				height="650"
 				loading="lazy"
 				decoding="async"
-				class="h-[195px] w-[195px] sm:h-[260px] sm:w-[260px]"
+				class="h-[12.1875rem] w-[12.1875rem] sm:h-[16.25rem] sm:w-[16.25rem]"
 			/>
 			<figcaption class="mt-5 flex flex-col items-center">
-				<p class="font-body text-[10px] font-medium tracking-[0.34em] text-gold-deep uppercase">
+				<p class="font-body text-[0.625rem] font-medium tracking-[0.34em] text-gold-deep uppercase">
 					{wedding.gcash.label}
 				</p>
 				<dl
-					class="mt-4 grid grid-cols-[auto_auto] items-baseline gap-x-3 gap-y-1.5 font-display text-[13px]"
+					class="mt-4 grid grid-cols-[auto_auto] items-baseline gap-x-3 gap-y-1.5 font-display text-[0.8125rem]"
 				>
 					{#each wedding.gcash.details as detail}
 						<dt
-							class="text-right font-body text-[9px] font-medium tracking-[0.14em] text-ink/55 uppercase"
+							class="text-right font-body text-[0.5625rem] font-medium tracking-[0.14em] text-ink/55 uppercase"
 						>
 							{detail.label}
 						</dt>
